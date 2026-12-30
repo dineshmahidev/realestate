@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+
+    /* Cream & Beige-Green Architectural Palette */
+    --color-cream: #f7f4ec;
+    --color-cream-soft: #fbf9f4;
+    --color-beige: #eae3d2;
+    --color-beige-deep: #dcd3be;
+    --color-sage-mist: #dfe6d5;
+    --color-sage: #7a8f6f;
+    --color-olive: #4b6047;
+    --color-forest: #1e2b22;
+    --color-forest-soft: #2a3a2f;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-forest);
+}
+
+.home-pattern-bar {
+    height: 22px;
+    background-color: #eae3d2;
+    border-bottom: 1px solid #dcd3be;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22' viewBox='0 0 56 22'%3E%3Crect width='56' height='22' fill='%23eae3d2'/%3E%3Cpath d='M6 19V11L15 4l9 7v8H6z' fill='%231e2b22'/%3E%3Crect x='13' y='13' width='4' height='6' rx='1' fill='%23f7f4ec'/%3E%3Cpath d='M33 19v-6a5 5 0 0 1 10 0v6H33z' fill='%237a8f6f'/%3E%3Ccircle cx='38' cy='6' r='2' fill='%234b6047'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+}
+
+.green-white-brick-bg {
+    background-color: #cfe5d6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect width='96' height='48' fill='%23cfe5d6'/%3E%3Crect x='1.5' y='1.5' width='45' height='21' rx='2' fill='%23ffffff'/%3E%3Crect x='49.5' y='1.5' width='45' height='21' rx='2' fill='%23e8f5ec'/%3E%3Crect x='-22.5' y='25.5' width='45' height='21' rx='2' fill='%23eef8f1'/%3E%3Crect x='25.5' y='25.5' width='45' height='21' rx='2' fill='%23ffffff'/%3E%3Crect x='73.5' y='25.5' width='45' height='21' rx='2' fill='%23eef8f1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
