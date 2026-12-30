@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import AdminPanel from './AdminPanel';
 import {
     budgetRanges,
@@ -64,6 +65,20 @@ const icons = {
 function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
     const [open, setOpen] = useState(false);
     const t = copy[lang];
+
+    useEffect(() => {
+        if (!open) return undefined;
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.body.style.overflow = prev;
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, [open]);
 
     function handleLinkClick(e, href) {
         e.preventDefault();
@@ -172,20 +187,120 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                 </div>
             </div>
 
-            {open && (
-                <div className="mx-5 rounded-3xl border border-forest/10 bg-cream/95 p-4 text-forest shadow-xl backdrop-blur-md lg:hidden">
-                    {t.nav.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            onClick={(e) => handleLinkClick(e, link.href)}
-                            className="block rounded-2xl px-4 py-3 text-sm font-medium text-forest/85 hover:bg-beige"
+            {typeof document !== 'undefined' &&
+                createPortal(
+                    <div
+                        aria-hidden={!open}
+                        className={`fixed inset-0 z-[60] flex lg:hidden ${
+                            open ? 'pointer-events-auto' : 'pointer-events-none'
+                        }`}
+                    >
+                        <div
+                            onClick={() => setOpen(false)}
+                            className={`absolute inset-0 bg-forest/50 backdrop-blur-sm transition-opacity duration-300 ${
+                                open ? 'opacity-100' : 'opacity-0'
+                            }`}
+                        />
+
+                        <aside
+                            className={`relative ml-auto flex h-full w-72 max-w-[82vw] flex-col justify-between border-l border-beige-deep bg-cream p-5 text-forest shadow-2xl transition-transform duration-300 ease-out ${
+                                open ? 'translate-x-0' : 'translate-x-full'
+                            }`}
                         >
-                            {link.label}
-                        </a>
-                    ))}
-                </div>
-            )}
+                            <div>
+                                <div className="flex items-center justify-between border-b border-beige-deep pb-4">
+                                    <div className="flex items-center gap-2.5">
+                                        <span className="grid h-9 w-9 place-items-center rounded-xl border border-forest/15 bg-white font-display text-lg font-semibold text-forest shadow-sm">
+                                            AE
+                                        </span>
+                                        <div className="leading-tight">
+                                            <span className="block text-[11px] font-semibold tracking-[0.22em] text-forest uppercase">
+                                                Aurelia Estates
+                                            </span>
+                                            <span className="block text-[9px] font-medium text-olive">
+                                                {t.brandSub}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpen(false)}
+                                        aria-label="Close navigation menu"
+                                        className="grid h-9 w-9 place-items-center rounded-full border border-beige-deep bg-white text-forest transition hover:bg-beige"
+                                    >
+                                        <Icon path={icons.close} className="h-4 w-4" />
+                                    </button>
+                                </div>
+
+                                <nav className="mt-5 flex flex-col gap-1.5">
+                                    {t.nav.map((link) => {
+                                        const isActive = activeNav === link.href;
+                                        return (
+                                            <a
+                                                key={link.href}
+                                                href={link.href}
+                                                onClick={(e) => handleLinkClick(e, link.href)}
+                                                className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition ${
+                                                    isActive
+                                                        ? 'bg-forest text-cream shadow-sm'
+                                                        : 'text-forest/85 hover:bg-beige'
+                                                }`}
+                                            >
+                                                <span>{link.label}</span>
+                                                <Icon
+                                                    path={icons.arrow}
+                                                    className={`h-3.5 w-3.5 ${
+                                                        isActive ? 'text-sage-mist' : 'text-olive/60'
+                                                    }`}
+                                                />
+                                            </a>
+                                        );
+                                    })}
+                                </nav>
+                            </div>
+
+                            <div className="space-y-3 border-t border-beige-deep pt-4">
+                                <div className="flex items-center justify-between rounded-2xl bg-beige/65 p-1.5 text-xs font-bold">
+                                    <button
+                                        type="button"
+                                        onClick={() => setLang('en')}
+                                        className={`flex-1 rounded-xl py-2 transition ${
+                                            lang === 'en'
+                                                ? 'bg-forest text-cream shadow-sm'
+                                                : 'text-forest/75 hover:text-forest'
+                                        }`}
+                                    >
+                                        English
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setLang('ta')}
+                                        className={`flex-1 rounded-xl py-2 transition ${
+                                            lang === 'ta'
+                                                ? 'bg-forest text-cream shadow-sm'
+                                                : 'text-forest/75 hover:text-forest'
+                                        }`}
+                                    >
+                                        தமிழ்
+                                    </button>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={(e) => handleLinkClick(e, '#contact')}
+                                    className="flex w-full items-center justify-between rounded-2xl bg-forest px-4 py-3 text-xs font-semibold text-cream shadow-md transition hover:bg-forest-soft"
+                                >
+                                    <span>{t.ctaBtn}</span>
+                                    <span className="grid h-7 w-7 place-items-center rounded-full bg-cream text-forest">
+                                        <Icon path={icons.arrow} className="h-3.5 w-3.5" />
+                                    </span>
+                                </button>
+                            </div>
+                        </aside>
+                    </div>,
+                    document.body,
+                )}
         </header>
     );
 }
