@@ -26,6 +26,8 @@ const emptyForm = {
     contact_phone: '+91 90000 00000',
     description: '',
     featured: false,
+    deal_status: 'Available',
+    video_url: '',
     image: '/images/garden-villa.png',
     existing_gallery: ['/images/garden-villa.png'],
 };
@@ -33,16 +35,20 @@ const emptyForm = {
 export default function AdminPanel({ projects, onProjectsChange, onExit }) {
     const [token, setToken] = useState(() => sessionStorage.getItem('aurelia_admin_token') || '');
     const [passcode, setPasscode] = useState('');
+    const [showPasscode, setShowPasscode] = useState(false);
     const [loginError, setLoginError] = useState('');
     const [loggingIn, setLoggingIn] = useState(false);
 
     const [tab, setTab] = useState('list'); // list | post | enquiries
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const [editingId, setEditingId] = useState(null);
     const [form, setForm] = useState(emptyForm);
     const [coverFile, setCoverFile] = useState(null);
     const [coverPreview, setCoverPreview] = useState('');
     const [galleryFiles, setGalleryFiles] = useState([]);
     const [galleryPreviews, setGalleryPreviews] = useState([]);
+    const [videoFile, setVideoFile] = useState(null);
+    const [videoPreview, setVideoPreview] = useState('');
     const [saving, setSaving] = useState(false);
     const [feedback, setFeedback] = useState('');
     const [errMsg, setErrMsg] = useState('');
@@ -72,15 +78,14 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
         }
     }
 
-    async function handleLogin(e) {
-        e.preventDefault();
+    async function loginWithPasscode(rawCode) {
         setLoggingIn(true);
         setLoginError('');
         try {
             const res = await fetch(`${API}/admin/login`, {
                 method: 'POST',
                 headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify({ passcode }),
+                body: JSON.stringify({ passcode: String(rawCode || '').trim() }),
             });
             const body = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(body.message || 'Login failed');
@@ -92,6 +97,11 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
         } finally {
             setLoggingIn(false);
         }
+    }
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        await loginWithPasscode(passcode);
     }
 
     function handleLogout() {
@@ -138,6 +148,19 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
         }));
     }
 
+    function handleVideoChange(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setVideoFile(file);
+        setVideoPreview(URL.createObjectURL(file));
+    }
+
+    function clearVideoAsset() {
+        setVideoFile(null);
+        setVideoPreview('');
+        setForm((prev) => ({ ...prev, video_url: '' }));
+    }
+
     function startNew() {
         setEditingId(null);
         setForm(emptyForm);
@@ -145,6 +168,8 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
         setCoverPreview('');
         setGalleryFiles([]);
         setGalleryPreviews([]);
+        setVideoFile(null);
+        setVideoPreview('');
         setFeedback('');
         setErrMsg('');
         setTab('post');
@@ -168,6 +193,8 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
             contact_phone: p.contact_phone || '+91 90000 00000',
             description: p.description || '',
             featured: Boolean(p.featured),
+            deal_status: p.deal_status || 'Available',
+            video_url: p.video_url || '',
             image: p.image || '/images/garden-villa.png',
             existing_gallery:
                 Array.isArray(p.gallery) && p.gallery.length > 0 ? p.gallery : [p.image].filter(Boolean),
@@ -176,6 +203,8 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
         setCoverPreview('');
         setGalleryFiles([]);
         setGalleryPreviews([]);
+        setVideoFile(null);
+        setVideoPreview('');
         setFeedback('');
         setErrMsg('');
         setTab('post');
@@ -204,11 +233,14 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
             fd.append('contact_phone', form.contact_phone);
             fd.append('description', form.description);
             fd.append('featured', form.featured ? '1' : '0');
+            fd.append('deal_status', form.deal_status || 'Available');
+            fd.append('video_url', form.video_url?.trim() || '');
             fd.append('image', form.image);
 
             form.existing_gallery.forEach((path) => fd.append('existing_gallery[]', path));
             if (coverFile) fd.append('image_file', coverFile);
             galleryFiles.forEach((file) => fd.append('gallery_files[]', file));
+            if (videoFile) fd.append('video_file', videoFile);
 
             const endpoint = editingId ? `${API}/admin/projects/${editingId}` : `${API}/admin/projects`;
             const res = await fetch(endpoint, {
@@ -237,6 +269,8 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                 setCoverPreview('');
                 setGalleryFiles([]);
                 setGalleryPreviews([]);
+                setVideoFile(null);
+                setVideoPreview('');
             }
             setTab('list');
         } catch (err) {
@@ -292,19 +326,48 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
 
                     <h1 className="mt-6 font-display text-3xl font-bold text-forest">Admin Panel</h1>
                     <p className="mt-1.5 text-xs text-forest/65">
-                        Sign in to post properties, upload image assets, and manage enquiries.
+                        Sign in with 1 tap for demo, or enter passcode to manage listings &amp; videos.
                     </p>
 
-                    <label className="mt-6 block">
+                    <button
+                        type="button"
+                        disabled={loggingIn}
+                        onClick={() => loginWithPasscode('aurelia2026')}
+                        className="mt-5 w-full whitespace-nowrap rounded-2xl bg-[#8c1d2b] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#b91c1c] disabled:opacity-60"
+                    >
+                        {loggingIn ? 'Signing in...' : '1-Tap Login (Demo)'}
+                    </button>
+
+                    <div className="my-4 flex items-center gap-3">
+                        <span className="h-px flex-1 bg-beige-deep" />
+                        <span className="text-[10px] font-bold tracking-wider text-forest/45 uppercase">or enter passcode</span>
+                        <span className="h-px flex-1 bg-beige-deep" />
+                    </div>
+
+                    <label className="block">
                         <span className="mb-1.5 block text-xs font-bold text-forest/80">Admin Passcode</span>
-                        <input
-                            type="password"
-                            required
-                            value={passcode}
-                            onChange={(e) => setPasscode(e.target.value)}
-                            placeholder="Enter passcode (default: aurelia2026)"
-                            className={inputClass}
-                        />
+                        <div className="relative flex items-center">
+                            <input
+                                type={showPasscode ? 'text' : 'password'}
+                                required
+                                autoCapitalize="none"
+                                autoCorrect="off"
+                                autoComplete="current-password"
+                                spellCheck={false}
+                                enterKeyHint="go"
+                                value={passcode}
+                                onChange={(e) => setPasscode(e.target.value)}
+                                placeholder="Enter passcode (aurelia2026)"
+                                className={`${inputClass} pr-16 text-base sm:text-sm`}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPasscode((v) => !v)}
+                                className="absolute right-2.5 rounded-lg bg-beige px-2.5 py-1 text-[11px] font-bold text-forest hover:bg-beige-deep"
+                            >
+                                {showPasscode ? 'Hide' : 'Show'}
+                            </button>
+                        </div>
                     </label>
 
                     {loginError && (
@@ -316,9 +379,9 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                     <button
                         type="submit"
                         disabled={loggingIn}
-                        className="mt-5 w-full rounded-2xl bg-forest px-5 py-3 text-sm font-bold text-cream transition hover:bg-forest-soft disabled:opacity-60"
+                        className="mt-4 w-full whitespace-nowrap rounded-2xl border border-beige-deep bg-beige px-5 py-3 text-xs font-bold text-forest transition hover:bg-beige-deep disabled:opacity-60"
                     >
-                        {loggingIn ? 'Signing in...' : 'Open Admin Dashboard'}
+                        {loggingIn ? 'Signing in...' : 'Sign In with Passcode'}
                     </button>
                 </form>
             </div>
@@ -326,34 +389,39 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
     }
 
     return (
-        <div className="min-h-screen bg-cream text-forest">
+        <div className="min-h-screen overflow-x-hidden bg-cream text-forest">
+            <div className="w-full border-b border-[#8c1d2b]/20 bg-[#fae8ea] px-3 py-1.5 text-center text-[11px] font-bold text-[#8c1d2b]">
+                Demo Listing — Sample properties only (not real listings)
+            </div>
+
             {/* Top Admin Bar */}
-            <header className="sticky top-0 z-30 border-b border-beige-deep bg-forest text-cream shadow-md">
-                <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-                    <div className="flex items-center gap-3">
+            <header className="sticky top-0 z-30 border-b border-beige-deep bg-[#8c1d2b] text-white shadow-md">
+                <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-2.5">
                         <button
                             type="button"
                             onClick={onExit}
-                            className="rounded-full bg-cream/15 px-3.5 py-1.5 text-xs font-bold text-cream transition hover:bg-cream/25"
+                            className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
                         >
                             ← Website
                         </button>
-                        <div>
-                            <h1 className="font-display text-xl font-bold leading-none">
-                                Aurelia Admin Panel
+                        <div className="min-w-0">
+                            <h1 className="truncate font-display text-lg font-bold leading-none sm:text-xl">
+                                Aurelia Admin
                             </h1>
-                            <p className="mt-1 text-[10px] font-semibold tracking-wider text-sage-mist uppercase">
+                            <p className="mt-0.5 hidden text-[10px] font-semibold tracking-wider text-[#fecaca] uppercase sm:block">
                                 Post &amp; Manage Listed Properties + Assets
                             </p>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    {/* Desktop Tabs */}
+                    <div className="hidden items-center gap-2 md:flex">
                         <button
                             type="button"
                             onClick={() => setTab('list')}
-                            className={`rounded-full px-4 py-2 text-xs font-bold transition ${
-                                tab === 'list' ? 'bg-cream text-forest' : 'bg-cream/10 text-cream hover:bg-cream/20'
+                            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
+                                tab === 'list' ? 'bg-white text-[#8c1d2b]' : 'bg-white/12 text-white hover:bg-white/20'
                             }`}
                         >
                             Listed ({projects.length})
@@ -361,8 +429,8 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                         <button
                             type="button"
                             onClick={startNew}
-                            className={`rounded-full px-4 py-2 text-xs font-bold transition ${
-                                tab === 'post' ? 'bg-sage text-cream' : 'bg-cream/10 text-cream hover:bg-cream/20'
+                            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
+                                tab === 'post' ? 'bg-[#241416] text-white' : 'bg-white/12 text-white hover:bg-white/20'
                             }`}
                         >
                             + Post Property
@@ -373,8 +441,8 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                                 setTab('enquiries');
                                 loadEnquiries();
                             }}
-                            className={`rounded-full px-4 py-2 text-xs font-bold transition ${
-                                tab === 'enquiries' ? 'bg-cream text-forest' : 'bg-cream/10 text-cream hover:bg-cream/20'
+                            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
+                                tab === 'enquiries' ? 'bg-white text-[#8c1d2b]' : 'bg-white/12 text-white hover:bg-white/20'
                             }`}
                         >
                             Enquiries ({enquiries.length})
@@ -382,13 +450,120 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                         <button
                             type="button"
                             onClick={handleLogout}
-                            className="rounded-full border border-cream/25 px-3.5 py-2 text-xs font-semibold text-cream/80 hover:text-cream"
+                            className="shrink-0 whitespace-nowrap rounded-full border border-white/30 px-3.5 py-2 text-xs font-semibold text-white/90 hover:bg-white/10"
                         >
                             Logout
                         </button>
                     </div>
+
+                    {/* Mobile Hamburger Icon */}
+                    <button
+                        type="button"
+                        onClick={() => setMobileNavOpen(true)}
+                        aria-label="Open Admin Menu"
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/25 bg-white/12 text-white transition hover:bg-white/20 md:hidden"
+                    >
+                        <span className="space-y-1.5">
+                            <span className="block h-0.5 w-4 bg-white" />
+                            <span className="block h-0.5 w-4 bg-white" />
+                            <span className="block h-0.5 w-4 bg-white" />
+                        </span>
+                    </button>
                 </div>
             </header>
+
+            {/* Mobile Admin Slide-Out Drawer */}
+            {mobileNavOpen && (
+                <div className="fixed inset-0 z-50 flex md:hidden">
+                    <div
+                        onClick={() => setMobileNavOpen(false)}
+                        className="absolute inset-0 bg-[#241416]/55 backdrop-blur-sm"
+                    />
+                    <aside className="relative ml-auto flex h-full w-72 max-w-[82vw] flex-col justify-between border-l border-[#e4d8ca] bg-[#faf7f2] p-5 text-[#241416] shadow-2xl">
+                        <div>
+                            <div className="flex items-center justify-between border-b border-[#e4d8ca] pb-4">
+                                <div className="flex items-center gap-2.5">
+                                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#8c1d2b] font-display text-base font-bold text-white">
+                                        AE
+                                    </span>
+                                    <span className="text-sm font-extrabold text-[#241416]">Admin Menu</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setMobileNavOpen(false)}
+                                    aria-label="Close Admin Menu"
+                                    className="grid h-8 w-8 place-items-center rounded-full border border-[#e4d8ca] bg-white text-sm font-bold text-[#241416]"
+                                >
+                                    ×
+                                </button>
+                            </div>
+
+                            <div className="mt-5 flex flex-col gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('list');
+                                        setMobileNavOpen(false);
+                                    }}
+                                    className={`w-full whitespace-nowrap rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${
+                                        tab === 'list' ? 'bg-[#8c1d2b] text-white' : 'bg-white text-[#241416] hover:bg-[#fae8ea]'
+                                    }`}
+                                >
+                                    Listed Properties ({projects.length})
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        startNew();
+                                        setMobileNavOpen(false);
+                                    }}
+                                    className={`w-full whitespace-nowrap rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${
+                                        tab === 'post' ? 'bg-[#8c1d2b] text-white' : 'bg-white text-[#241416] hover:bg-[#fae8ea]'
+                                    }`}
+                                >
+                                    + Post New Property
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setTab('enquiries');
+                                        loadEnquiries();
+                                        setMobileNavOpen(false);
+                                    }}
+                                    className={`w-full whitespace-nowrap rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${
+                                        tab === 'enquiries' ? 'bg-[#8c1d2b] text-white' : 'bg-white text-[#241416] hover:bg-[#fae8ea]'
+                                    }`}
+                                >
+                                    Enquiries ({enquiries.length})
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="space-y-2 border-t border-[#e4d8ca] pt-4">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMobileNavOpen(false);
+                                    onExit();
+                                }}
+                                className="w-full whitespace-nowrap rounded-2xl border border-[#e4d8ca] bg-white px-4 py-3 text-xs font-bold text-[#241416]"
+                            >
+                                ← Back to Website
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setMobileNavOpen(false);
+                                    handleLogout();
+                                }}
+                                className="w-full whitespace-nowrap rounded-2xl bg-[#241416] px-4 py-3 text-xs font-bold text-white"
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            )}
 
             <main className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6">
                 {feedback && (
@@ -427,6 +602,15 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                                             <span className="absolute left-2 top-2 rounded-full bg-forest/90 px-2 py-0.5 text-[9px] font-bold text-cream">
                                                 {p.listing_code || `AE-${p.id}`} · {p.status}
                                             </span>
+                                            {p.deal_status && p.deal_status !== 'Available' && (
+                                                <span
+                                                    className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white ${
+                                                        p.deal_status === 'Sold Out' ? 'bg-red-700' : 'bg-amber-600'
+                                                    }`}
+                                                >
+                                                    {p.deal_status}
+                                                </span>
+                                            )}
                                             <span className="absolute bottom-2 right-2 rounded-full bg-cream/95 px-2 py-0.5 text-[9px] font-bold text-forest">
                                                 {photos.length} Assets
                                             </span>
@@ -462,14 +646,14 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                                                 <button
                                                     type="button"
                                                     onClick={() => startEdit(p)}
-                                                    className="flex-1 rounded-xl bg-beige px-3 py-2 text-xs font-bold text-forest hover:bg-beige-deep"
+                                                    className="flex-1 whitespace-nowrap rounded-xl bg-beige px-3 py-2 text-xs font-bold text-forest hover:bg-beige-deep"
                                                 >
                                                     Edit / Assets
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDeleteProperty(p)}
-                                                    className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
+                                                    className="shrink-0 whitespace-nowrap rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
                                                 >
                                                     Delete
                                                 </button>
@@ -620,6 +804,54 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                                     ))}
                                 </div>
                             </div>
+
+                            {/* 3. VIDEO TOUR FILE UPLOAD + OPTIONAL LINK */}
+                            <div className="border-t border-beige-deep pt-5 lg:col-span-2">
+                                <span className="block text-xs font-extrabold tracking-wide text-forest uppercase">
+                                    3. Property Video Tour Asset (Upload Video or Paste URL)
+                                </span>
+                                <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                    <div className="flex flex-wrap items-center gap-3">
+                                        <label className="inline-block shrink-0 cursor-pointer whitespace-nowrap rounded-xl bg-forest px-4 py-2 text-xs font-bold text-cream hover:bg-forest-soft">
+                                            Upload Video Tour
+                                            <input
+                                                type="file"
+                                                accept="video/mp4,video/webm,video/quicktime,video/x-m4v"
+                                                onChange={handleVideoChange}
+                                                className="hidden"
+                                            />
+                                        </label>
+
+                                        {(videoPreview || form.video_url) && (
+                                            <button
+                                                type="button"
+                                                onClick={clearVideoAsset}
+                                                className="shrink-0 whitespace-nowrap rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100"
+                                            >
+                                                Remove Video
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {videoFile && (
+                                        <span className="truncate rounded-full bg-sage-mist px-3 py-1 text-xs font-bold text-olive">
+                                            Selected: {videoFile.name}
+                                        </span>
+                                    )}
+                                </div>
+
+                                {(videoPreview || (form.video_url && form.video_url.startsWith('/uploads/videos/'))) && (
+                                    <video
+                                        src={videoPreview || form.video_url}
+                                        controls
+                                        playsInline
+                                        className="mt-3 h-40 w-full max-w-xs rounded-2xl border border-beige-deep bg-black object-contain"
+                                    />
+                                )}
+                                <p className="mt-2 text-[11px] text-forest/60">
+                                    MP4, WebM or MOV (max 30 MB). Stored in public/uploads/videos and plays directly inside the Reels viewer.
+                                </p>
+                            </div>
                         </div>
 
                         {/* PROPERTY DETAILS FIELDS */}
@@ -755,12 +987,34 @@ export default function AdminPanel({ projects, onProjectsChange, onExit }) {
                                 />
                             </label>
 
+                            <label className="block">
+                                <span className="mb-1 block text-xs font-bold text-forest/80">Deal Availability</span>
+                                <select value={form.deal_status} onChange={updateField('deal_status')} className={inputClass}>
+                                    <option value="Available">Available</option>
+                                    <option value="Advance Paid">Advance Paid</option>
+                                    <option value="Sold Out">Sold Out</option>
+                                </select>
+                            </label>
+
+                            <label className="block sm:col-span-2">
+                                <span className="mb-1 block text-xs font-bold text-forest/80">
+                                    Video Tour URL (Optional — or uploaded video path)
+                                </span>
+                                <input
+                                    type="text"
+                                    value={form.video_url}
+                                    onChange={updateField('video_url')}
+                                    placeholder="https://youtube.com/shorts/... or /uploads/videos/..."
+                                    className={inputClass}
+                                />
+                            </label>
+
                             <label className="flex items-center gap-2.5 pt-6 text-xs font-bold text-forest">
                                 <input
                                     type="checkbox"
                                     checked={form.featured}
                                     onChange={(e) => setForm((prev) => ({ ...prev, featured: e.target.checked }))}
-                                    className="h-4 w-4 accent-[#1e2b22]"
+                                    className="h-4 w-4 accent-[#8c1d2b]"
                                 />
                                 Feature on Home Hero
                             </label>

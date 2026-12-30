@@ -5,6 +5,8 @@ import {
     budgetRanges,
     copy,
     trApproval,
+    trDealStatus,
+    trDynamicSummary,
     trFacing,
     trListing,
     trLocality,
@@ -14,6 +16,10 @@ import {
 } from './i18n';
 
 const API = '/api';
+const BROKER_PHONE = '+91 90000 00000';
+const BROKER_WA = '919000000000';
+const BROKER_EMAIL = 'hello@aureliaestates.in';
+const BROKER_MAPS_URL = 'https://maps.google.com/?q=Thindal,Perundurai+Road,Erode,Tamil+Nadu';
 
 async function request(path, options = {}) {
     const res = await fetch(`${API}${path}`, {
@@ -58,7 +64,17 @@ const icons = {
     users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
     compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM15.5 8.5l-2 5-5 2 2-5 5-2Z',
     plus: 'M12 5v14M5 12h14',
+    sliders: 'M4 6h16M7 12h10M10 18h4',
 };
+
+function DemoNoticeBanner({ lang }) {
+    const t = copy[lang];
+    return (
+        <div className="w-full border-b border-[#8c1d2b]/20 bg-[#fae8ea] px-3 py-1.5 text-center text-[11px] font-bold tracking-wide text-[#8c1d2b]">
+            {t.demoNotice}
+        </div>
+    );
+}
 
 /* ---------- header ---------- */
 
@@ -88,26 +104,26 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
 
     return (
         <header className="relative z-40">
-            <div className="mx-auto flex max-w-[1180px] items-center justify-between px-4 py-3.5 sm:px-6">
+            <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-4 sm:px-6">
                 <a
                     href="#home"
                     onClick={(e) => handleLinkClick(e, '#home')}
-                    className="flex items-center gap-3 text-forest"
+                    className="flex items-center gap-2.5 text-[#241416]"
                 >
-                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-forest/15 bg-cream/85 font-display text-xl font-semibold tracking-tight text-forest shadow-sm backdrop-blur">
-                        AE
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#8c1d2b] text-white shadow-sm">
+                        <Icon path={icons.home} className="h-4 w-4" />
                     </span>
-                    <span className="hidden leading-tight sm:block">
-                        <span className="block text-xs font-semibold tracking-[0.26em] text-forest uppercase">
-                            Aurelia Estates
+                    <span className="leading-tight">
+                        <span className="block font-sans text-sm font-extrabold tracking-tight text-[#241416] sm:text-base">
+                            Aurelia<span className="text-[#b91c1c]">Estates</span>
                         </span>
-                        <span className={`block font-medium text-olive ${lang === 'ta' ? 'text-[9px] tracking-normal' : 'text-[10px] tracking-wider'}`}>
+                        <span className="hidden text-[9px] font-semibold tracking-wider text-[#8c1d2b]/75 sm:block">
                             {t.brandSub}
                         </span>
                     </span>
                 </a>
 
-                <nav className="hidden items-center gap-1 rounded-full border border-forest/10 bg-cream/78 p-1.5 shadow-sm backdrop-blur-md lg:flex">
+                <nav className="hidden items-center gap-1 rounded-full border border-[#e4d8ca] bg-white/95 p-1 shadow-sm backdrop-blur-md lg:flex">
                     {t.nav.map((link) => {
                         const isActive = activeNav === link.href;
                         return (
@@ -116,11 +132,11 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                                 href={link.href}
                                 onClick={(e) => handleLinkClick(e, link.href)}
                                 className={`rounded-full font-semibold transition ${
-                                    lang === 'ta' ? 'px-3.5 py-1.5 text-[11px] tracking-normal' : 'px-5 py-2 text-xs tracking-wide'
+                                    lang === 'ta' ? 'px-3.5 py-1.5 text-[11px]' : 'px-5 py-1.5 text-xs'
                                 } ${
                                     isActive
-                                        ? 'bg-forest text-cream shadow-sm'
-                                        : 'text-forest/75 hover:bg-beige/70 hover:text-forest'
+                                        ? 'bg-[#8c1d2b] text-white shadow-sm'
+                                        : 'text-[#241416]/75 hover:bg-[#fae8ea]/65 hover:text-[#8c1d2b]'
                                 }`}
                             >
                                 {link.label}
@@ -130,12 +146,12 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                 </nav>
 
                 <div className="flex items-center gap-2">
-                    <div className="flex items-center rounded-full border border-forest/15 bg-cream/85 p-0.5 text-[11px] font-bold shadow-sm backdrop-blur-md">
+                    <div className="flex items-center rounded-full border border-[#e4d8ca] bg-white p-0.5 text-[11px] font-bold shadow-sm">
                         <button
                             type="button"
                             onClick={() => setLang('en')}
                             className={`rounded-full px-2.5 py-1 transition ${
-                                lang === 'en' ? 'bg-forest text-cream' : 'text-forest/70 hover:text-forest'
+                                lang === 'en' ? 'bg-[#8c1d2b] text-white' : 'text-[#241416]/70 hover:text-[#8c1d2b]'
                             }`}
                         >
                             EN
@@ -144,7 +160,7 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                             type="button"
                             onClick={() => setLang('ta')}
                             className={`rounded-full px-2.5 py-1 transition ${
-                                lang === 'ta' ? 'bg-forest text-cream' : 'text-forest/70 hover:text-forest'
+                                lang === 'ta' ? 'bg-[#8c1d2b] text-white' : 'text-[#241416]/70 hover:text-[#8c1d2b]'
                             }`}
                         >
                             தமிழ்
@@ -155,7 +171,7 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                         type="button"
                         onClick={onOpenSearch}
                         aria-label="Search listed properties"
-                        className="grid h-10 w-10 place-items-center rounded-full border border-forest/10 bg-cream/80 text-forest shadow-sm backdrop-blur-md transition hover:bg-beige"
+                        className="grid h-9 w-9 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#241416] shadow-sm transition hover:border-[#8c1d2b] hover:text-[#8c1d2b]"
                     >
                         <Icon path={icons.search} className="h-4 w-4" />
                     </button>
@@ -163,25 +179,22 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                     <a
                         href="#contact"
                         onClick={(e) => handleLinkClick(e, '#contact')}
-                        className={`group hidden items-center gap-2.5 rounded-full bg-forest py-1.5 pl-4 pr-1.5 font-semibold text-cream shadow-md transition hover:bg-forest-soft sm:inline-flex ${
-                            lang === 'ta' ? 'text-[11px] tracking-normal' : 'text-xs tracking-wide'
+                        className={`hidden items-center justify-center rounded-full bg-[#b91c1c] px-5 py-2 font-bold text-white shadow-md transition hover:bg-[#8c1d2b] sm:inline-flex ${
+                            lang === 'ta' ? 'text-[11px]' : 'text-xs'
                         }`}
                     >
                         {t.ctaBtn}
-                        <span className="grid h-7 w-7 place-items-center rounded-full bg-cream text-forest transition group-hover:translate-x-0.5">
-                            <Icon path={icons.arrow} className="h-3.5 w-3.5" />
-                        </span>
                     </a>
 
                     <button
                         type="button"
                         onClick={() => setOpen((v) => !v)}
                         aria-label="Menu"
-                        className="grid h-10 w-10 place-items-center rounded-full border border-forest/15 bg-cream/85 text-forest backdrop-blur-md lg:hidden"
+                        className="grid h-9 w-9 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#241416] shadow-sm transition hover:border-[#8c1d2b] lg:hidden"
                     >
                         <span className="space-y-1.5">
-                            <span className="block h-0.5 w-5 bg-forest" />
-                            <span className="block h-0.5 w-5 bg-forest" />
+                            <span className="block h-0.5 w-4 bg-[#241416]" />
+                            <span className="block h-0.5 w-4 bg-[#b91c1c]" />
                         </span>
                     </button>
                 </div>
@@ -197,27 +210,27 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                     >
                         <div
                             onClick={() => setOpen(false)}
-                            className={`absolute inset-0 bg-forest/50 backdrop-blur-sm transition-opacity duration-300 ${
+                            className={`absolute inset-0 bg-[#241416]/55 backdrop-blur-sm transition-opacity duration-300 ${
                                 open ? 'opacity-100' : 'opacity-0'
                             }`}
                         />
 
                         <aside
-                            className={`relative ml-auto flex h-full w-72 max-w-[82vw] flex-col justify-between border-l border-beige-deep bg-cream p-5 text-forest shadow-2xl transition-transform duration-300 ease-out ${
+                            className={`relative ml-auto flex h-full w-72 max-w-[82vw] flex-col justify-between border-l border-[#e4d8ca] bg-[#faf7f2] p-5 text-[#241416] shadow-2xl transition-transform duration-300 ease-out ${
                                 open ? 'translate-x-0' : 'translate-x-full'
                             }`}
                         >
                             <div>
-                                <div className="flex items-center justify-between border-b border-beige-deep pb-4">
+                                <div className="flex items-center justify-between border-b border-[#e4d8ca] pb-4">
                                     <div className="flex items-center gap-2.5">
-                                        <span className="grid h-9 w-9 place-items-center rounded-xl border border-forest/15 bg-white font-display text-lg font-semibold text-forest shadow-sm">
-                                            AE
+                                        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#8c1d2b] text-white">
+                                            <Icon path={icons.home} className="h-4 w-4" />
                                         </span>
                                         <div className="leading-tight">
-                                            <span className="block text-[11px] font-semibold tracking-[0.22em] text-forest uppercase">
-                                                Aurelia Estates
+                                            <span className="block text-sm font-extrabold tracking-tight text-[#241416]">
+                                                Aurelia<span className="text-[#b91c1c]">Estates</span>
                                             </span>
-                                            <span className="block text-[9px] font-medium text-olive">
+                                            <span className="block text-[9px] font-semibold text-[#8c1d2b]/75">
                                                 {t.brandSub}
                                             </span>
                                         </div>
@@ -227,7 +240,7 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                                         type="button"
                                         onClick={() => setOpen(false)}
                                         aria-label="Close navigation menu"
-                                        className="grid h-9 w-9 place-items-center rounded-full border border-beige-deep bg-white text-forest transition hover:bg-beige"
+                                        className="grid h-9 w-9 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#241416] transition hover:border-[#8c1d2b] hover:text-[#8c1d2b]"
                                     >
                                         <Icon path={icons.close} className="h-4 w-4" />
                                     </button>
@@ -243,15 +256,15 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                                                 onClick={(e) => handleLinkClick(e, link.href)}
                                                 className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition ${
                                                     isActive
-                                                        ? 'bg-forest text-cream shadow-sm'
-                                                        : 'text-forest/85 hover:bg-beige'
+                                                        ? 'bg-[#8c1d2b] text-white shadow-sm'
+                                                        : 'text-[#241416]/85 hover:bg-[#fae8ea]/70 hover:text-[#8c1d2b]'
                                                 }`}
                                             >
                                                 <span>{link.label}</span>
                                                 <Icon
                                                     path={icons.arrow}
                                                     className={`h-3.5 w-3.5 ${
-                                                        isActive ? 'text-sage-mist' : 'text-olive/60'
+                                                        isActive ? 'text-white' : 'text-[#b91c1c]'
                                                     }`}
                                                 />
                                             </a>
@@ -260,15 +273,15 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                                 </nav>
                             </div>
 
-                            <div className="space-y-3 border-t border-beige-deep pt-4">
-                                <div className="flex items-center justify-between rounded-2xl bg-beige/65 p-1.5 text-xs font-bold">
+                            <div className="space-y-3 border-t border-[#e4d8ca] pt-4">
+                                <div className="flex items-center justify-between rounded-2xl bg-[#f1eae0] p-1.5 text-xs font-bold">
                                     <button
                                         type="button"
                                         onClick={() => setLang('en')}
                                         className={`flex-1 rounded-xl py-2 transition ${
                                             lang === 'en'
-                                                ? 'bg-forest text-cream shadow-sm'
-                                                : 'text-forest/75 hover:text-forest'
+                                                ? 'bg-[#8c1d2b] text-white shadow-sm'
+                                                : 'text-[#241416]/75 hover:text-[#8c1d2b]'
                                         }`}
                                     >
                                         English
@@ -278,8 +291,8 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                                         onClick={() => setLang('ta')}
                                         className={`flex-1 rounded-xl py-2 transition ${
                                             lang === 'ta'
-                                                ? 'bg-forest text-cream shadow-sm'
-                                                : 'text-forest/75 hover:text-forest'
+                                                ? 'bg-[#8c1d2b] text-white shadow-sm'
+                                                : 'text-[#241416]/75 hover:text-[#8c1d2b]'
                                         }`}
                                     >
                                         தமிழ்
@@ -289,10 +302,10 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
                                 <button
                                     type="button"
                                     onClick={(e) => handleLinkClick(e, '#contact')}
-                                    className="flex w-full items-center justify-between rounded-2xl bg-forest px-4 py-3 text-xs font-semibold text-cream shadow-md transition hover:bg-forest-soft"
+                                    className="flex w-full items-center justify-between rounded-2xl bg-[#b91c1c] px-4 py-3 text-xs font-bold text-white shadow-md transition hover:bg-[#8c1d2b]"
                                 >
                                     <span>{t.ctaBtn}</span>
-                                    <span className="grid h-7 w-7 place-items-center rounded-full bg-cream text-forest">
+                                    <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-[#8c1d2b]">
                                         <Icon path={icons.arrow} className="h-3.5 w-3.5" />
                                     </span>
                                 </button>
@@ -310,48 +323,24 @@ function Header({ lang, setLang, activeNav, onNavigate, onOpenSearch }) {
 function Hero({
     lang,
     setLang,
-    projects,
-    onInspect,
     activeNav,
     onNavigate,
     onOpenSearch,
     onOpenShowreel,
+    onHeroSearch,
+    onHeroOpenFilters,
 }) {
-    const [slideIndex, setSlideIndex] = useState(0);
+    const [heroInput, setHeroInput] = useState('');
     const t = copy[lang];
 
-    const total = projects.length;
-    const rawCurrent = total > 0 ? projects[slideIndex % total] : null;
-    const current = rawCurrent ? trListing(rawCurrent, lang) : null;
-
-    const stats = [
-        { value: `${total || 8}`, label: t.statLabels[0], icon: icons.building },
-        { value: '100%', label: t.statLabels[1], icon: icons.users },
-        { value: t.statClearValue, label: t.statLabels[2], icon: icons.shield },
-    ];
-
-    function prevSlide() {
-        if (!total) return;
-        setSlideIndex((i) => (i - 1 + total) % total);
-    }
-
-    function nextSlide() {
-        if (!total) return;
-        setSlideIndex((i) => (i + 1) % total);
+    function submitHeroSearch(e) {
+        e.preventDefault();
+        onHeroSearch(heroInput);
     }
 
     return (
-        <section id="home" className="relative flex min-h-[560px] flex-col overflow-hidden bg-cream text-forest lg:min-h-[620px]">
-            <div className="pointer-events-none absolute inset-0">
-                <img
-                    src="/images/hero.png"
-                    alt="Modern glass and concrete cliffside villa surrounded by greenery"
-                    className="h-full w-full -scale-x-100 object-cover object-center brightness-105 saturate-[0.82]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#f7f4ec]/95 via-[#eae3d2]/74 to-[#dfe6d5]/15" />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#f7f4ec]/55 via-transparent to-[#eae3d2]/60" />
-            </div>
-
+        <section id="home" className="relative flex flex-col overflow-hidden bg-[#faf7f2] text-[#241416]">
+            <DemoNoticeBanner lang={lang} />
             <Header
                 lang={lang}
                 setLang={setLang}
@@ -360,255 +349,156 @@ function Hero({
                 onOpenSearch={onOpenSearch}
             />
 
-            <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col justify-between px-4 pb-10 pt-2 sm:px-6 lg:pt-4">
-                <div className="flex items-center gap-6">
-                    <div className="flex flex-1 items-start justify-between gap-6 py-2 lg:py-4">
-                        <div className="max-w-xl">
-                            <p className={`flex flex-wrap items-center gap-2 font-semibold text-olive uppercase ${
-                                lang === 'ta' ? 'text-[9px] tracking-[0.1em]' : 'text-[10px] tracking-[0.28em]'
-                            }`}>
-                                <span>{t.kicker[0]}</span>
-                                <span className="h-px w-3.5 bg-olive/40" />
-                                <span>{t.kicker[1]}</span>
-                                <span className="h-px w-3.5 bg-olive/40" />
-                                <span>{t.kicker[2]}</span>
-                            </p>
+            <div className="mx-auto w-full max-w-[1180px] px-4 pb-4 pt-1 sm:px-6">
+                {/* Framed Cream & Crisp White Hero Card with Red Architectural Accents */}
+                <div className="relative overflow-hidden rounded-[2rem] border border-[#e4d8ca] bg-gradient-to-br from-[#ffffff] via-[#fbf5ef] to-[#f8e7e8] px-5 pb-6 pt-5 shadow-xl sm:px-10 sm:pb-8 sm:pt-7">
+                    {/* Giant Translucent Crimson REALESTATE Watermark */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none select-none overflow-hidden text-center font-cond text-[15.5vw] font-extrabold uppercase leading-[0.82] tracking-tight text-transparent sm:text-[13vw] lg:text-[9.5rem]"
+                        style={{
+                            backgroundImage:
+                                'linear-gradient(180deg, rgba(140,29,43,0.18) 0%, rgba(185,28,28,0.09) 55%, rgba(140,29,43,0.01) 100%)',
+                            WebkitBackgroundClip: 'text',
+                            backgroundClip: 'text',
+                        }}
+                    >
+                        REALESTATE
+                    </div>
 
+                    <div className="relative z-10 mt-2 grid items-center gap-5 lg:-mt-8 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
+                        {/* Left Column on Desktop, Below Hero Image on Small Screens */}
+                        <div className="order-2 max-w-xl lg:order-1">
                             <h1
-                                className={`mt-3 tracking-tight text-forest ${
+                                className={`uppercase tracking-tight text-[#241416] ${
                                     lang === 'ta'
-                                        ? 'font-sans text-2xl font-bold leading-[1.2] sm:text-3xl lg:text-4xl'
-                                        : 'font-display text-4xl font-bold leading-[0.95] sm:text-5xl lg:text-[4rem] xl:text-[4.4rem]'
+                                        ? 'font-sans text-2xl font-extrabold leading-[1.2] sm:text-3xl lg:text-[2.25rem]'
+                                        : 'font-cond text-4xl font-extrabold leading-[0.98] tracking-wide sm:text-5xl lg:text-[3.25rem]'
                                 }`}
                             >
                                 {t.heroTitleTop}
                                 <br />
                                 {t.heroTitleBottom}{' '}
-                                <span className="text-olive">{t.heroTitleAccent}</span>
+                                <span className="text-[#b91c1c]">{t.heroTitleAccent}</span>
                             </h1>
 
-                            <p className={`mt-3.5 max-w-md leading-relaxed text-forest/75 ${
-                                lang === 'ta' ? 'text-xs' : 'text-xs sm:text-sm'
-                            }`}>
-                                {t.heroDesc}
-                            </p>
-
-                            <div className="mt-5 flex flex-wrap items-center gap-3">
+                            {/* Crisp White Pill Search Bar with Integrated Mobile Filter Button */}
+                            <form
+                                onSubmit={submitHeroSearch}
+                                className="mt-5 flex items-center gap-1.5 rounded-full border border-[#e4d8ca] bg-white p-1.5 pl-4 shadow-md transition focus-within:border-[#8c1d2b]"
+                            >
+                                <Icon path={icons.search} className="h-4 w-4 shrink-0 text-[#8c1d2b]" />
+                                <input
+                                    value={heroInput}
+                                    onChange={(e) => setHeroInput(e.target.value)}
+                                    placeholder={t.heroSearchPlaceholder}
+                                    className="min-w-0 w-full bg-transparent py-1.5 text-xs text-[#241416] outline-none placeholder:text-[#241416]/45 sm:text-sm"
+                                />
                                 <button
                                     type="button"
-                                    onClick={() => onNavigate('#properties')}
-                                    className="group inline-flex items-center gap-2.5 rounded-full bg-forest px-5 py-2.5 text-xs font-semibold text-cream shadow-md transition hover:bg-forest-soft"
+                                    onClick={onHeroOpenFilters}
+                                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#fae8ea] px-3 py-1.5 text-[11px] font-bold text-[#8c1d2b] transition hover:bg-[#8c1d2b] hover:text-white lg:hidden"
                                 >
-                                    {t.exploreBtn}
-                                    <Icon
-                                        path={icons.arrow}
-                                        className="h-3.5 w-3.5 transition group-hover:translate-x-0.5"
-                                    />
+                                    <Icon path={icons.sliders} className="h-3.5 w-3.5" />
+                                    <span>{t.filterBtn}</span>
                                 </button>
-
                                 <button
-                                    type="button"
-                                    onClick={onOpenShowreel}
-                                    className="inline-flex items-center gap-2.5 rounded-full px-2.5 py-1.5 text-xs font-semibold text-forest transition hover:bg-cream/60"
+                                    type="submit"
+                                    aria-label={t.searchBtn}
+                                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#b91c1c] text-white shadow-md transition hover:bg-[#8c1d2b]"
                                 >
-                                    <span className="grid h-8 w-8 place-items-center rounded-full border border-forest/25 bg-cream/85 text-forest shadow-sm backdrop-blur">
-                                        <Icon path={icons.play} className="ml-0.5 h-3 w-3" fill="currentColor" />
-                                    </span>
-                                    {t.showreelBtn}
+                                    <Icon path={icons.search} className="h-4 w-4" />
                                 </button>
+                            </form>
+
+                            {/* Recent Search Chips */}
+                            <div className="mt-4">
+                                <p className="text-[11px] font-semibold text-[#241416]/65">
+                                    {t.recentSearchLabel}:
+                                </p>
+                                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                    {t.recentChips.map((chip) => (
+                                        <button
+                                            key={chip.q}
+                                            type="button"
+                                            onClick={() => {
+                                                setHeroInput(chip.q);
+                                                onHeroSearch(chip.q);
+                                            }}
+                                            className="rounded-full border border-[#e4d8ca] bg-white px-3 py-1 text-[11px] font-semibold text-[#241416]/85 shadow-xs transition hover:border-[#8c1d2b] hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
+                                        >
+                                            {chip.label}
+                                        </button>
+                                    ))}
+                                    <button
+                                        type="button"
+                                        onClick={onOpenShowreel}
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#8c1d2b]/25 bg-[#fae8ea] px-3 py-1 text-[11px] font-bold text-[#8c1d2b] transition hover:bg-[#8c1d2b] hover:text-white"
+                                    >
+                                        <Icon path={icons.play} className="h-3 w-3" fill="currentColor" />
+                                        {t.showreelBtn}
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
-                        {/* Right-side Botanical Leaf Decoration + Trust Highlights */}
-                        <div className="relative hidden items-center gap-3 rounded-2xl border border-beige-deep/85 bg-cream/82 px-4 py-3.5 shadow-lg backdrop-blur-md md:flex">
-                            <div
-                                className={`flex flex-col items-end gap-1.5 border-r border-olive/30 pr-3 text-right font-bold text-forest uppercase ${
-                                    lang === 'ta' ? 'text-[10px] tracking-normal' : 'text-[10px] tracking-[0.22em]'
-                                }`}
-                            >
-                                {t.rightTags.map((tag) => (
-                                    <span key={tag}>{tag}</span>
-                                ))}
-                            </div>
-
-                            <svg
-                                viewBox="0 0 44 88"
-                                fill="none"
-                                aria-hidden="true"
-                                className="h-20 w-10 shrink-0 text-olive"
-                            >
-                                <path
-                                    d="M22 82C22 58 24 34 32 10"
-                                    stroke="currentColor"
-                                    strokeWidth="1.6"
-                                    strokeLinecap="round"
-                                />
-                                <path
-                                    d="M26 24C16 20 10 12 10 6c6 0 14 6 16 18Z"
-                                    fill="#7a8f6f"
-                                    fillOpacity="0.85"
-                                />
-                                <path
-                                    d="M28 36c9-4 14-12 14-18-6 0-13 6-14 18Z"
-                                    fill="#4b6047"
-                                    fillOpacity="0.9"
-                                />
-                                <path
-                                    d="M24 49C13 46 6 38 6 31c7 0 15 7 18 18Z"
-                                    fill="#7a8f6f"
-                                    fillOpacity="0.75"
-                                />
-                                <path
-                                    d="M24 62c9-3 15-10 15-16-7 0-13 5-15 16Z"
-                                    fill="#dfe6d5"
-                                    stroke="#4b6047"
-                                    strokeWidth="1.2"
-                                />
-                                <path
-                                    d="M22 72c-8-2-13-8-13-13 6 0 11 4 13 13Z"
-                                    fill="#4b6047"
-                                    fillOpacity="0.8"
-                                />
-                            </svg>
+                        {/* Right Column on Desktop, Above Slogan on Small Screens */}
+                        <div className="order-1 relative -mt-3 flex justify-center lg:order-2 lg:mt-0 lg:justify-end">
+                            <img
+                                src="/images/hero-villa-iso.png"
+                                alt="Modern Luxury Villa with Rooftop Gardens"
+                                className="w-full max-w-[290px] object-contain drop-shadow-[0_24px_38px_rgba(68,18,24,0.22)] sm:max-w-[390px] lg:max-w-[475px]"
+                            />
                         </div>
                     </div>
                 </div>
 
-                {/* Compact Bottom Bento Row */}
-                <div className="mt-7 grid gap-3 lg:grid-cols-[1.25fr_1.1fr_0.75fr] lg:items-end">
-                    {/* 1. Featured Listed Property Carousel */}
-                    <div className="flex flex-col gap-3 rounded-2xl border border-beige-deep/90 bg-cream/92 p-3 text-forest shadow-lg backdrop-blur-md sm:flex-row sm:items-stretch">
-                        <div className="relative h-32 w-full shrink-0 overflow-hidden rounded-xl sm:h-auto sm:w-32">
-                            <img
-                                src={current ? current.image : '/images/cliff-villa.png'}
-                                alt={current ? current.title : 'Featured property'}
-                                className="h-full w-full object-cover transition duration-500"
+                {/* Below-Hero Discover Strip */}
+                <div className="mt-7 flex flex-col justify-between gap-5 pb-3 md:flex-row md:items-center">
+                    <div className="relative flex items-end gap-4">
+                        <h2
+                            className={`max-w-md uppercase text-[#241416] ${
+                                lang === 'ta'
+                                    ? 'font-sans text-xl font-extrabold leading-snug sm:text-2xl'
+                                    : 'font-cond text-2xl font-bold leading-[1.08] tracking-wide sm:text-3xl lg:text-[2.25rem]'
+                            }`}
+                        >
+                            {t.discoverTitle}
+                        </h2>
+                        <svg
+                            viewBox="0 0 64 56"
+                            fill="none"
+                            aria-hidden="true"
+                            className="hidden h-12 w-14 shrink-0 text-[#8c1d2b] sm:block"
+                        >
+                            <path
+                                d="M6 14C20 12 32 18 28 29c-4 10-16 5-12-4 5-10 26-8 36 8 4 6 5 11 5 17"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-forest/40" />
-                            <span className="absolute left-2.5 top-2.5 text-[9px] font-bold tracking-[0.18em] text-cream uppercase">
-                                {current?.listing_code || 'AE-101'}
-                            </span>
-                        </div>
-
-                        <div className="flex flex-1 flex-col justify-between py-0.5">
-                            <div>
-                                <div className="flex items-center justify-between gap-2">
-                                    <span className="text-[9px] font-semibold tracking-[0.14em] text-sage uppercase">
-                                        {current
-                                            ? `${trType(current.type, lang)} · ${trLocality(current.locality || 'Erode', lang)}`
-                                            : trType('Villa', lang)}
-                                    </span>
-                                    <span className="text-[11px] font-semibold tabular-nums text-forest/60">
-                                        {total > 0
-                                            ? `${String((slideIndex % total) + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
-                                            : '01 / 08'}
-                                    </span>
-                                </div>
-
-                                <h3 className="mt-1 font-display text-lg font-bold leading-tight text-forest">
-                                    {current ? current.title : 'The Horizon Villa'}
-                                </h3>
-                                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-forest/65">
-                                    {current ? current.description : t.heroDesc}
-                                </p>
-
-                                {current && (
-                                    <button
-                                        type="button"
-                                        onClick={() => onInspect(rawCurrent)}
-                                        className="mt-2 inline-flex items-center gap-1 font-sans text-[11px] font-bold tabular-nums text-olive transition hover:text-forest"
-                                    >
-                                        {trPrice(current.price, lang)}
-                                        <Icon path={icons.arrow} className="h-3 w-3" />
-                                    </button>
-                                )}
-                            </div>
-
-                            <div className="mt-2.5 flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-1">
-                                    {(total > 0 ? projects.slice(0, 6) : [0, 1, 2, 3]).map((_, idx) => (
-                                        <button
-                                            key={idx}
-                                            type="button"
-                                            aria-label={`Show listed property ${idx + 1}`}
-                                            onClick={() => setSlideIndex(idx)}
-                                            className={`h-1 rounded-full transition-all ${
-                                                idx === (total > 0 ? slideIndex % Math.min(total, 6) : 0)
-                                                    ? 'w-4 bg-forest'
-                                                    : 'w-1.5 bg-forest/20 hover:bg-forest/40'
-                                            }`}
-                                        />
-                                    ))}
-                                </div>
-
-                                <div className="flex items-center gap-1.5">
-                                    <button
-                                        type="button"
-                                        onClick={prevSlide}
-                                        aria-label="Previous listing"
-                                        className="grid h-7 w-7 place-items-center rounded-full border border-forest/15 bg-beige/70 text-forest transition hover:bg-beige"
-                                    >
-                                        <Icon path={icons.arrowLeft} className="h-3 w-3" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={nextSlide}
-                                        aria-label="Next listing"
-                                        className="grid h-7 w-7 place-items-center rounded-full bg-forest text-cream transition hover:bg-forest-soft"
-                                    >
-                                        <Icon path={icons.arrow} className="h-3 w-3" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                            <path
+                                d="M49 43l8 8 6-9"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
                     </div>
 
-                    {/* 2. Stats Frosted Beige-Sage Card */}
-                    <div className="grid grid-cols-3 divide-x divide-forest/10 rounded-2xl border border-sage/25 bg-beige/82 px-2 py-4 text-forest shadow-lg backdrop-blur-md">
-                        {stats.map((s) => (
-                            <div key={s.label} className="flex flex-col items-center px-1.5 text-center">
-                                <Icon path={s.icon} className="mb-1.5 h-3.5 w-3.5 text-olive" />
-                                <div className="font-sans text-2xl font-extrabold leading-none tabular-nums text-forest sm:text-3xl">
-                                    {s.value}
-                                </div>
-                                <div className="mt-1.5 text-[10px] font-medium leading-snug text-forest/65">
-                                    {s.label}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* 3. Deep Forest-Green Direct Consultation Card */}
-                    <div className="flex flex-col justify-between rounded-2xl border border-sage/25 bg-forest/95 p-4 text-cream shadow-lg backdrop-blur-md">
-                        <div className="flex items-start justify-between gap-2">
-                            <img
-                                src="/images/garden-villa.png"
-                                alt="Personal property visit"
-                                className="h-9 w-9 rounded-full border border-sage/40 object-cover"
-                            />
-                            <a
-                                href="#contact"
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    onNavigate('#contact');
-                                }}
-                                aria-label="Book a private site visit"
-                                className="grid h-8 w-8 place-items-center rounded-full bg-cream text-forest transition hover:-translate-y-0.5 hover:bg-sage-mist"
-                            >
-                                <Icon path={icons.arrow} className="h-3.5 w-3.5 -rotate-45" />
-                            </a>
-                        </div>
-
-                        <div className="mt-3">
-                            <h3 className="font-display text-lg font-bold leading-tight text-cream">
-                                {t.consultTitleTop}
-                                <br />
-                                {t.consultTitleBottom}
-                            </h3>
-                            <p className="mt-1 text-[11px] leading-relaxed text-cream/70">
-                                {t.consultSub}
-                            </p>
-                        </div>
+                    <div className="max-w-md space-y-3">
+                        <p className="text-xs leading-relaxed text-[#241416]/75 sm:text-sm">
+                            {t.discoverSub}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => onNavigate('#properties')}
+                            className="inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-[#b91c1c] to-[#7a1622] px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:brightness-110"
+                        >
+                            <span>{t.propertiesCtaBtn}</span>
+                            <Icon path={icons.arrow} className="h-4 w-4" />
+                        </button>
                     </div>
                 </div>
             </div>
@@ -680,6 +570,41 @@ function matchesSmartQuery(property, rawQuery) {
     });
 }
 
+function formatLandMetrics(property, lang = 'en') {
+    if (!property?.area) return null;
+    const t = copy[lang];
+    const isLand = property.type === 'DTCP Plot' || property.type === 'Farmland';
+    const cents = property.area / 435.6;
+    const areaDisplay =
+        cents >= 100
+            ? `${(cents / 100).toFixed(2)} ${t.acreUnit}`
+            : `${cents.toFixed(cents >= 10 ? 1 : 2)} ${t.centUnit}`;
+
+    let perCent = null;
+    if (isLand && property.price_lakhs && property.status !== 'For Rent' && cents > 0) {
+        const lakhsPerCent = property.price_lakhs / cents;
+        if (Number.isFinite(lakhsPerCent) && lakhsPerCent > 0) {
+            perCent = `₹${lakhsPerCent.toFixed(lakhsPerCent >= 10 ? 1 : 2)} L ${t.perCentSuffix}`;
+        }
+    }
+    return { isLand, areaDisplay, perCent };
+}
+
+function parseVideoEmbed(url) {
+    if (!url || typeof url !== 'string') return null;
+    const trimmed = url.trim();
+    const ytMatch = trimmed.match(
+        /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/,
+    );
+    if (ytMatch) {
+        return {
+            kind: 'youtube',
+            embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0&playsinline=1`,
+        };
+    }
+    return { kind: 'video', src: trimmed };
+}
+
 function formatPricePerSqft(property, lang = 'en') {
     if (!property?.price_lakhs || !property?.area || property.status === 'For Rent') return null;
     const perSqft = Math.round((property.price_lakhs * 100000) / property.area);
@@ -692,7 +617,7 @@ function buildWhatsAppUrl(property) {
     const text = encodeURIComponent(
         `Hi, I saw listing ${property.listing_code || ''} (${property.title}, ${property.location} - ${property.price}) on your website and would like details.`,
     );
-    return `https://wa.me/919000000000?text=${text}`;
+    return `https://wa.me/${BROKER_WA}?text=${text}`;
 }
 
 function getPropertyPhotos(property) {
@@ -702,64 +627,78 @@ function getPropertyPhotos(property) {
     return Array.from(new Set(merged));
 }
 
-function PropertyCard({ lang, property, saved, onToggleSave, onInspect, onOpenTour }) {
+function PropertyCard({ lang, property, onInspect, onOpenTour }) {
     const t = copy[lang];
     const display = trListing(property, lang);
     const isLand = property.type === 'DTCP Plot' || property.type === 'Farmland';
     const perSqft = formatPricePerSqft(property, lang);
+    const land = formatLandMetrics(property, lang);
     const photos = getPropertyPhotos(property);
+    const dealStatus = property.deal_status && property.deal_status !== 'Available' ? property.deal_status : null;
 
     return (
         <article
             onClick={() => onInspect(property)}
-            className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-beige-deep bg-cream-soft shadow-sm transition hover:-translate-y-0.5 hover:border-sage/50 hover:shadow-lg"
+            className="group flex cursor-pointer flex-col overflow-hidden rounded-[1.35rem] border border-[#e4d8ca] bg-white text-[#241416] shadow-md transition hover:-translate-y-1 hover:border-[#8c1d2b] hover:shadow-xl"
         >
-            <div className="relative overflow-hidden">
-                <img
-                    src={property.image}
-                    alt={display.title}
-                    className="h-32 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-36"
-                />
+            <div className="relative overflow-hidden p-1.5 pb-0">
+                <div className="relative overflow-hidden rounded-[1rem]">
+                    <img
+                        src={property.image}
+                        alt={display.title}
+                        className="h-32 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-36"
+                    />
 
-                <div className="absolute left-2 top-2 flex items-center gap-1">
-                    <span className="rounded-full bg-forest/90 px-2 py-0.5 text-[9px] font-bold tracking-wide text-cream uppercase backdrop-blur">
-                        {trStatus(property.status, lang)}
-                    </span>
-                    <span className="rounded-full bg-cream/95 px-2 py-0.5 font-sans text-[9px] font-extrabold tabular-nums text-forest shadow-sm backdrop-blur">
-                        {t.idPrefix}: {property.listing_code || `AE-${property.id}`}
-                    </span>
+                    <div className="absolute left-2 top-2 flex items-center gap-1">
+                        <span className="rounded-full bg-[#241416]/85 px-2 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase backdrop-blur">
+                            {trStatus(property.status, lang)}
+                        </span>
+                        <span className="rounded-full bg-[#b91c1c] px-2 py-0.5 font-sans text-[9px] font-extrabold tabular-nums text-white shadow-sm">
+                            {t.idPrefix}: {property.listing_code || `AE-${property.id}`}
+                        </span>
+                    </div>
+
+                    {dealStatus && (
+                        <span
+                            className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white shadow-sm ${
+                                dealStatus === 'Sold Out' ? 'bg-[#241416]' : 'bg-amber-600'
+                            }`}
+                        >
+                            {trDealStatus(dealStatus, lang)}
+                        </span>
+                    )}
+
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenTour(property);
+                        }}
+                        className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#241416]/85 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur transition hover:bg-[#8c1d2b]"
+                    >
+                        <Icon path={icons.play} className="h-2.5 w-2.5 text-[#fca5a5]" fill="currentColor" />
+                        {t.tourPill}
+                    </button>
+
+                    {photos.length > 1 && (
+                        <span className="absolute bottom-2 right-2 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-bold text-[#241416] backdrop-blur">
+                            {photos.length} {t.photosLabel}
+                        </span>
+                    )}
                 </div>
-
-                <button
-                    type="button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenTour(property);
-                    }}
-                    className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-forest/80 px-2 py-0.5 text-[10px] font-bold text-cream backdrop-blur transition hover:bg-forest"
-                >
-                    <Icon path={icons.play} className="h-2.5 w-2.5 text-sage-mist" fill="currentColor" />
-                    {t.tourPill}
-                </button>
-
-                {photos.length > 1 && (
-                    <span className="absolute bottom-2 right-2 rounded-full bg-cream/92 px-2 py-0.5 text-[9px] font-bold text-forest backdrop-blur">
-                        {photos.length} {t.photosLabel}
-                    </span>
-                )}
             </div>
 
             <div className="flex flex-1 flex-col p-3 sm:p-3.5">
-                <p className="flex items-center gap-1 text-[11px] font-semibold text-olive">
+                <p className="flex items-center gap-1 text-[11px] font-bold text-[#8c1d2b]">
                     <Icon path={icons.pin} className="h-3 w-3 shrink-0" />
                     <span className="truncate">{display.location}</span>
                 </p>
 
-                <h3 className="mt-1 line-clamp-1 font-display text-base font-bold leading-snug text-forest transition group-hover:text-olive sm:text-lg">
+                <h3 className="mt-1 line-clamp-1 font-sans text-sm font-extrabold leading-snug text-[#241416] transition group-hover:text-[#8c1d2b] sm:text-base">
                     {display.title}
                 </h3>
 
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-forest/75">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-[#241416]/75">
                     {!isLand && property.beds > 0 && (
                         <span>
                             {property.beds} {t.bhkUnit}
@@ -767,15 +706,16 @@ function PropertyCard({ lang, property, saved, onToggleSave, onInspect, onOpenTo
                     )}
                     <span>
                         {property.area.toLocaleString('en-IN')} {t.sfShort}
+                        {isLand && land ? ` (${land.areaDisplay})` : ''}
                     </span>
                     {property.facing && <span>· {trFacing(property.facing, lang)}</span>}
                 </div>
 
-                <p className="mt-1 truncate text-[10px] font-semibold text-forest/65">
-                    {perSqft ? perSqft : trType(property.type, lang)}
+                <p className="mt-1 truncate text-[10px] font-semibold text-[#241416]/60">
+                    {land?.perCent ? land.perCent : perSqft ? perSqft : trType(property.type, lang)}
                 </p>
 
-                <div className="my-2.5 border-t border-dashed border-beige-deep" />
+                <div className="my-2.5 border-t border-dashed border-[#e4d8ca]" />
 
                 <div className="mt-auto flex items-center justify-between gap-2">
                     <a
@@ -784,12 +724,12 @@ function PropertyCard({ lang, property, saved, onToggleSave, onInspect, onOpenTo
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label="WhatsApp about this listing"
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest text-cream transition hover:bg-forest-soft"
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#8c1d2b] text-white transition hover:bg-[#b91c1c]"
                     >
                         <Icon path={icons.chat} className="h-3.5 w-3.5" />
                     </a>
 
-                    <span className="truncate rounded-full bg-sage-mist px-2.5 py-1 font-sans text-sm font-extrabold leading-none tabular-nums tracking-tight text-forest sm:text-[15px]">
+                    <span className="truncate rounded-full bg-[#fae8ea] px-2.5 py-1 font-sans text-xs font-black leading-none tabular-nums tracking-tight text-[#8c1d2b] sm:text-sm">
                         {trPrice(property.price, lang)}
                     </span>
                 </div>
@@ -809,19 +749,37 @@ function Properties({
     onOpenTour,
     standalone = false,
     initialLocality = 'All',
+    initialQuery = '',
+    mobileFiltersOpen: controlledFiltersOpen,
+    setMobileFiltersOpen: setControlledFiltersOpen,
 }) {
     const [tabFilter, setTabFilter] = useState('All');
     const [typeFilter, setTypeFilter] = useState('All');
     const [localityFilter, setLocalityFilter] = useState(initialLocality);
     const [budgetFilter, setBudgetFilter] = useState('all');
-    const [searchText, setSearchText] = useState('');
+    const [searchText, setSearchText] = useState(initialQuery);
+    const [localFiltersOpen, setLocalFiltersOpen] = useState(false);
+    const mobileFiltersOpen = controlledFiltersOpen ?? localFiltersOpen;
+    const setMobileFiltersOpen = setControlledFiltersOpen ?? setLocalFiltersOpen;
     const [page, setPage] = useState(1);
     const resultsRef = useRef(null);
     const PER_PAGE = 8;
 
+    const activeFilterCount =
+        (tabFilter !== 'All' ? 1 : 0) +
+        (typeFilter !== 'All' ? 1 : 0) +
+        (localityFilter !== 'All' ? 1 : 0) +
+        (budgetFilter !== 'all' ? 1 : 0);
+
     useEffect(() => {
         setLocalityFilter(initialLocality || 'All');
     }, [initialLocality]);
+
+    useEffect(() => {
+        if (initialQuery !== undefined) {
+            setSearchText(initialQuery);
+        }
+    }, [initialQuery]);
 
     const t = copy[lang];
 
@@ -893,22 +851,74 @@ function Properties({
 
     function handleFormSubmit(e) {
         e.preventDefault();
+        setMobileFiltersOpen(false);
         resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     return (
-        <section id="properties" className={`w-full bg-white pb-14 lg:pb-16 ${standalone ? 'pt-6' : 'pt-6'}`}>
+        <section id="properties" className={`w-full bg-white pb-14 text-[#241416] lg:pb-16 ${standalone ? 'pt-6' : 'pt-6'}`}>
             <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
-            {/* Compact Search Card */}
+            {/* Cream Filter Card with Red Accent Top Bar */}
             <form
                 onSubmit={handleFormSubmit}
-                className={`relative z-20 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-beige-deep bg-cream shadow-lg ${
-                    standalone ? 'mt-0' : '-mt-8'
-                }`}
+                className="relative z-20 overflow-hidden rounded-2xl border border-[#e4d8ca] bg-[#faf7f2] shadow-lg sm:rounded-3xl"
             >
-                <div className="home-pattern-bar" />
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#b91c1c] via-[#8c1d2b] to-[#e4d8ca]" />
 
-                <div className="p-3.5 sm:p-4">
+                <div className="p-3 sm:p-4">
+                    {/* Mobile Compact Row: Search Bar with Integrated Filter Button Inside */}
+                    <div className="flex min-w-0 items-center gap-1.5 rounded-full border border-[#e4d8ca] bg-white p-1.5 pl-3.5 shadow-xs transition focus-within:border-[#8c1d2b] lg:hidden">
+                        <Icon path={icons.search} className="h-4 w-4 shrink-0 text-[#8c1d2b]" />
+                        <input
+                            value={searchText}
+                            onChange={(e) => setSearchText(e.target.value)}
+                            placeholder={t.naturalPlaceholder}
+                            className="w-full min-w-0 bg-transparent py-1 text-xs text-[#241416] outline-none placeholder:text-[#241416]/45"
+                        />
+                        {searchText && (
+                            <button
+                                type="button"
+                                onClick={() => setSearchText('')}
+                                aria-label="Clear search"
+                                className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[#241416]/60 hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
+                            >
+                                <Icon path={icons.close} className="h-3.5 w-3.5" />
+                            </button>
+                        )}
+                        <button
+                            type="button"
+                            onClick={() => setMobileFiltersOpen((v) => !v)}
+                            aria-expanded={mobileFiltersOpen}
+                            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+                                mobileFiltersOpen || activeFilterCount > 0
+                                    ? 'bg-[#8c1d2b] text-white'
+                                    : 'bg-[#fae8ea] text-[#8c1d2b] hover:bg-[#8c1d2b] hover:text-white'
+                            }`}
+                        >
+                            <Icon path={icons.sliders} className="h-3.5 w-3.5" />
+                            <span>{t.filterBtn}</span>
+                            {activeFilterCount > 0 && (
+                                <span
+                                    className={`grid h-4 min-w-4 place-items-center rounded-full px-1 text-[10px] font-extrabold ${
+                                        mobileFiltersOpen || activeFilterCount > 0
+                                            ? 'bg-white text-[#8c1d2b]'
+                                            : 'bg-[#8c1d2b] text-white'
+                                    }`}
+                                >
+                                    {activeFilterCount}
+                                </span>
+                            )}
+                        </button>
+                    </div>
+
+                    {/* Full Filter Container (Hidden on Mobile Until Filter Clicked; Always Visible on Desktop) */}
+                    <div
+                        className={`${
+                            mobileFiltersOpen
+                                ? 'mt-3.5 block border-t border-[#e4d8ca] pt-3.5'
+                                : 'hidden'
+                        } lg:mt-0 lg:block lg:border-t-0 lg:pt-0`}
+                    >
                     {/* Row 1: Category Tabs + Trust Indicator */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-1">
@@ -919,12 +929,12 @@ function Properties({
                                         key={tab.id}
                                         type="button"
                                         onClick={() => setTabFilter(tab.id)}
-                                        className={`rounded-full px-3 py-1.5 font-semibold transition ${
+                                        className={`rounded-full px-3 py-1.5 font-bold transition ${
                                             lang === 'ta' ? 'text-[10px]' : 'text-[11px]'
                                         } ${
                                             isActive
-                                                ? 'bg-forest text-cream shadow-sm'
-                                                : 'text-forest/75 hover:bg-beige/70 hover:text-forest'
+                                                ? 'bg-[#8c1d2b] text-white shadow-sm'
+                                                : 'text-[#241416]/75 hover:bg-[#fae8ea]/80 hover:text-[#8c1d2b]'
                                         }`}
                                     >
                                         {lang === 'ta' ? tab.ta : tab.en}
@@ -934,24 +944,24 @@ function Properties({
                             })}
                         </div>
 
-                        <p className="flex items-center gap-1.5 text-[11px] font-medium text-forest/65">
-                            <Icon path={icons.shield} className="h-3.5 w-3.5 text-olive" />
+                        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#241416]/65">
+                            <Icon path={icons.shield} className="h-3.5 w-3.5 text-[#8c1d2b]" />
                             {t.trustBanner}
                         </p>
                     </div>
 
                     {/* Row 2: 3 Structured Filter Boxes + Search Button */}
-                    <div className="mt-4 grid gap-2.5 lg:grid-cols-[1fr_1fr_1fr_auto]">
-                        <label className="flex items-center gap-2.5 rounded-xl border border-beige-deep bg-cream-soft px-3 py-2 transition focus-within:border-olive">
-                            <Icon path={icons.pin} className="h-4 w-4 shrink-0 text-olive" />
+                    <div className="mt-3.5 grid gap-2.5 lg:grid-cols-[1fr_1fr_1fr_auto]">
+                        <label className="flex items-center gap-2.5 rounded-xl border border-[#e4d8ca] bg-white px-3 py-2 transition focus-within:border-[#8c1d2b]">
+                            <Icon path={icons.pin} className="h-4 w-4 shrink-0 text-[#8c1d2b]" />
                             <div className="min-w-0 flex-1">
-                                <span className="block text-[9px] font-bold tracking-[0.14em] text-forest/50 uppercase">
+                                <span className="block text-[9px] font-bold tracking-[0.14em] text-[#241416]/50 uppercase">
                                     {t.localityLabel}
                                 </span>
                                 <select
                                     value={localityFilter}
                                     onChange={(e) => setLocalityFilter(e.target.value)}
-                                    className="w-full bg-transparent text-xs font-semibold text-forest outline-none"
+                                    className="w-full bg-transparent text-xs font-semibold text-[#241416] outline-none"
                                 >
                                     {localityOptions.map((opt) => (
                                         <option key={opt} value={opt}>
@@ -962,16 +972,16 @@ function Properties({
                             </div>
                         </label>
 
-                        <label className="flex items-center gap-2.5 rounded-xl border border-beige-deep bg-cream-soft px-3 py-2 transition focus-within:border-olive">
-                            <Icon path={icons.home} className="h-4 w-4 shrink-0 text-olive" />
+                        <label className="flex items-center gap-2.5 rounded-xl border border-[#e4d8ca] bg-white px-3 py-2 transition focus-within:border-[#8c1d2b]">
+                            <Icon path={icons.home} className="h-4 w-4 shrink-0 text-[#8c1d2b]" />
                             <div className="min-w-0 flex-1">
-                                <span className="block text-[9px] font-bold tracking-[0.14em] text-forest/50 uppercase">
+                                <span className="block text-[9px] font-bold tracking-[0.14em] text-[#241416]/50 uppercase">
                                     {t.typeLabel}
                                 </span>
                                 <select
                                     value={typeFilter}
                                     onChange={(e) => setTypeFilter(e.target.value)}
-                                    className="w-full bg-transparent text-xs font-semibold text-forest outline-none"
+                                    className="w-full bg-transparent text-xs font-semibold text-[#241416] outline-none"
                                 >
                                     {typeOptions.map((opt) => (
                                         <option key={opt} value={opt}>
@@ -982,18 +992,18 @@ function Properties({
                             </div>
                         </label>
 
-                        <label className="flex items-center gap-2.5 rounded-xl border border-beige-deep bg-cream-soft px-3 py-2 transition focus-within:border-olive">
-                            <span className="grid h-4 w-4 shrink-0 place-items-center text-sm font-bold text-olive">
+                        <label className="flex items-center gap-2.5 rounded-xl border border-[#e4d8ca] bg-white px-3 py-2 transition focus-within:border-[#8c1d2b]">
+                            <span className="grid h-4 w-4 shrink-0 place-items-center text-sm font-bold text-[#8c1d2b]">
                                 ₹
                             </span>
                             <div className="min-w-0 flex-1">
-                                <span className="block text-[9px] font-bold tracking-[0.14em] text-forest/50 uppercase">
+                                <span className="block text-[9px] font-bold tracking-[0.14em] text-[#241416]/50 uppercase">
                                     {t.budgetLabel}
                                 </span>
                                 <select
                                     value={budgetFilter}
                                     onChange={(e) => setBudgetFilter(e.target.value)}
-                                    className="w-full bg-transparent text-xs font-semibold text-forest outline-none"
+                                    className="w-full bg-transparent text-xs font-semibold text-[#241416] outline-none"
                                 >
                                     {budgetRanges[lang].map((b) => (
                                         <option key={b.value} value={b.value}>
@@ -1006,113 +1016,103 @@ function Properties({
 
                         <button
                             type="submit"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-forest px-5 py-2.5 text-xs font-semibold text-cream shadow-sm transition hover:bg-forest-soft"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#b91c1c] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#8c1d2b]"
                         >
                             <Icon path={icons.search} className="h-3.5 w-3.5" />
                             {t.searchBtn}
                         </button>
                     </div>
 
-                    {/* Dashed Separator */}
-                    <div className="my-3.5 border-t border-dashed border-beige-deep" />
-
-                    {/* Row 3: Natural-Language English / Tamil / Tanglish Search */}
-                    <div>
-                        <p className="text-[9px] font-bold tracking-[0.12em] text-forest/55 uppercase">
-                            {t.naturalPrompt}
-                        </p>
-
-                        <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-beige-deep bg-cream-soft p-1 pl-3 transition focus-within:border-olive">
-                            <Icon path={icons.search} className="h-3.5 w-3.5 shrink-0 text-forest/45" />
+                    {/* Row 3: Quick Natural Search (Desktop) + Popular Chips */}
+                    <div className="mt-3 flex flex-col gap-2.5 border-t border-[#e4d8ca] pt-3 lg:flex-row lg:items-center lg:justify-between">
+                        <div className="hidden flex-1 items-center gap-2 rounded-xl border border-[#e4d8ca] bg-white px-3 py-1.5 transition focus-within:border-[#8c1d2b] lg:flex">
+                            <Icon path={icons.search} className="h-3.5 w-3.5 shrink-0 text-[#241416]/45" />
                             <input
                                 value={searchText}
                                 onChange={(e) => setSearchText(e.target.value)}
                                 placeholder={t.naturalPlaceholder}
-                                className="w-full bg-transparent py-1.5 text-xs text-forest outline-none placeholder:text-forest/40"
+                                className="w-full bg-transparent py-1 text-xs text-[#241416] outline-none placeholder:text-[#241416]/40"
                             />
                             {searchText && (
                                 <button
                                     type="button"
                                     onClick={() => setSearchText('')}
                                     aria-label="Clear search"
-                                    className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-forest/50 hover:bg-beige hover:text-forest"
+                                    className="grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[#241416]/60 hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
                                 >
                                     <Icon path={icons.close} className="h-3.5 w-3.5" />
                                 </button>
                             )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                             <button
-                                type="submit"
-                                className="shrink-0 rounded-lg bg-sage px-4 py-1.5 text-[11px] font-bold text-cream transition hover:bg-olive"
+                                type="button"
+                                onClick={() => applyPreset({ q: 'East' })}
+                                className="rounded-full border border-[#e4d8ca] bg-white px-2.5 py-1 font-semibold text-[#241416]/80 transition hover:border-[#8c1d2b] hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
                             >
-                                {t.searchBtn}
+                                {t.popularEast}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => applyPreset({ locality: 'Moolapalayam' })}
+                                className="rounded-full border border-[#e4d8ca] bg-white px-2.5 py-1 font-semibold text-[#241416]/80 transition hover:border-[#8c1d2b] hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
+                            >
+                                {t.popularMoolapalayam}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => applyPreset({ type: 'Farmland' })}
+                                className="rounded-full border border-[#e4d8ca] bg-white px-2.5 py-1 font-semibold text-[#241416]/80 transition hover:border-[#8c1d2b] hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
+                            >
+                                {t.popularFarm}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => applyPreset({ tab: 'Lease / Othi' })}
+                                className="rounded-full border border-[#e4d8ca] bg-white px-2.5 py-1 font-semibold text-[#241416]/80 transition hover:border-[#8c1d2b] hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
+                            >
+                                {t.popularOthi}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={resetFilters}
+                                className="rounded-full bg-[#fae8ea] px-2.5 py-1 font-bold text-[#8c1d2b] transition hover:bg-[#8c1d2b] hover:text-white"
+                            >
+                                {t.showAll}
                             </button>
                         </div>
                     </div>
-
-                    {/* Row 4: Popular Quick Chips */}
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span className="font-medium text-forest/55">{t.popularLabel}</span>
-                        <button
-                            type="button"
-                            onClick={() => applyPreset({ q: 'East' })}
-                            className="rounded-full border border-beige-deep bg-beige/65 px-2.5 py-1 font-medium text-forest/80 transition hover:bg-beige"
-                        >
-                            {t.popularEast}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => applyPreset({ locality: 'Moolapalayam' })}
-                            className="rounded-full border border-beige-deep bg-beige/65 px-2.5 py-1 font-medium text-forest/80 transition hover:bg-beige"
-                        >
-                            {t.popularMoolapalayam}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => applyPreset({ type: 'Farmland' })}
-                            className="rounded-full border border-beige-deep bg-beige/65 px-2.5 py-1 font-medium text-forest/80 transition hover:bg-beige"
-                        >
-                            {t.popularFarm}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => applyPreset({ tab: 'Lease / Othi' })}
-                            className="rounded-full border border-beige-deep bg-beige/65 px-2.5 py-1 font-medium text-forest/80 transition hover:bg-beige"
-                        >
-                            {t.popularOthi}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={resetFilters}
-                            className="rounded-full bg-forest px-2.5 py-1 font-semibold text-cream transition hover:bg-forest-soft"
-                        >
-                            {t.showAll}
-                        </button>
                     </div>
                 </div>
             </form>
 
-            {/* Section Heading (No Count) */}
-            <div ref={resultsRef} className="mt-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div>
-                    <p className={`font-bold text-olive uppercase ${
-                        lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
-                    }`}>
-                        {t.propertiesKicker}
-                    </p>
-                    <h2 className={`mt-2 text-forest ${
-                        lang === 'ta'
-                            ? 'font-sans text-xl font-bold leading-[1.2] sm:text-2xl'
-                            : 'font-display text-3xl font-bold leading-none sm:text-4xl'
-                    }`}>
-                        {t.propertiesTitle}{' '}
-                        <span className={lang === 'ta' ? 'text-olive' : 'italic text-olive'}>
-                            {t.propertiesAccent}
-                        </span>
-                    </h2>
-                </div>
+            {/* Results Anchor (Clean Heading on Standalone Screen) */}
+            <div ref={resultsRef} className={standalone ? 'mt-8' : 'mt-6'}>
+                {standalone && (
+                    <div className="mb-5">
+                        <p
+                            className={`font-bold text-[#8c1d2b] uppercase ${
+                                lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
+                            }`}
+                        >
+                            {t.propertiesKicker}
+                        </p>
+                        <h2
+                            className={`mt-1.5 text-[#241416] ${
+                                lang === 'ta'
+                                    ? 'font-sans text-xl font-bold sm:text-2xl'
+                                    : 'font-cond text-3xl font-bold uppercase tracking-wide sm:text-4xl'
+                            }`}
+                        >
+                            {t.propertiesTitle}{' '}
+                            <span className="text-[#b91c1c]">{t.propertiesAccent}</span>
+                        </h2>
+                    </div>
+                )}
             </div>
 
-            {loading && <p className="mt-10 text-forest/60">{t.loadingText}</p>}
+            {loading && <p className="mt-10 text-[#241416]/60">{t.loadingText}</p>}
             {error && (
                 <p className="mt-10 rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {error}
@@ -1120,12 +1120,12 @@ function Properties({
             )}
 
             {!loading && !error && visible.length === 0 && (
-                <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[24px] border border-beige-deep bg-beige/40 p-6 sm:flex-row sm:items-center">
-                    <p className="text-sm text-forest/75">{t.emptyText}</p>
+                <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e4d8ca] bg-[#faf7f2] p-6 sm:flex-row sm:items-center">
+                    <p className="text-sm text-[#241416]/80">{t.emptyText}</p>
                     <button
                         type="button"
                         onClick={resetFilters}
-                        className="rounded-full bg-forest px-5 py-2 text-xs font-semibold text-cream"
+                        className="rounded-full bg-[#8c1d2b] px-5 py-2 text-xs font-bold text-white"
                     >
                         {t.showAll}
                     </button>
@@ -1134,14 +1134,12 @@ function Properties({
 
             {!loading && !error && visible.length > 0 && (
                 <>
-                    <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {paged.map((property) => (
                             <PropertyCard
                                 key={property.id}
                                 lang={lang}
                                 property={property}
-                                saved={savedIds.includes(property.id)}
-                                onToggleSave={onToggleSave}
                                 onInspect={onInspect}
                                 onOpenTour={onOpenTour}
                             />
@@ -1153,7 +1151,7 @@ function Properties({
                             type="button"
                             disabled={currentPage <= 1}
                             onClick={() => goToPage(currentPage - 1)}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-beige-deep bg-cream-soft px-4 py-2 text-xs font-bold text-forest transition hover:bg-beige disabled:cursor-not-allowed disabled:opacity-45"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#e4d8ca] bg-[#faf7f2] px-4 py-2 text-xs font-bold text-[#241416] transition hover:border-[#8c1d2b] hover:text-[#8c1d2b] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             <Icon path={icons.arrowLeft} className="h-3.5 w-3.5" />
                             {t.prevBtn}
@@ -1162,7 +1160,7 @@ function Properties({
                             type="button"
                             disabled={currentPage >= totalPages}
                             onClick={() => goToPage(currentPage + 1)}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-bold text-cream transition hover:bg-forest-soft disabled:cursor-not-allowed disabled:opacity-45"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#8c1d2b] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                             {t.nextBtn}
                             <Icon path={icons.arrow} className="h-3.5 w-3.5" />
@@ -1206,38 +1204,38 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
     const currentCount = locationStats.find((l) => l.name === currentLoc)?.count || 0;
 
     return (
-        <section id="map" className="bg-cream py-12 lg:py-16">
+        <section id="map" className="border-y border-[#e4d8ca] bg-[#faf7f2] py-12 text-[#241416] lg:py-16">
             <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                     <div>
                         <p
-                            className={`font-bold text-olive uppercase ${
+                            className={`font-bold text-[#8c1d2b] uppercase ${
                                 lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
                             }`}
                         >
                             {t.mapKicker}
                         </p>
                         <h2
-                            className={`mt-2 text-forest ${
+                            className={`mt-2 text-[#241416] ${
                                 lang === 'ta'
                                     ? 'font-sans text-xl font-bold leading-[1.2] sm:text-2xl'
-                                    : 'font-display text-3xl font-bold leading-none sm:text-4xl'
+                                    : 'font-cond text-3xl font-bold uppercase leading-none tracking-wide sm:text-4xl'
                             }`}
                         >
                             {t.mapTitle}{' '}
-                            <span className={lang === 'ta' ? 'text-olive' : 'italic text-olive'}>
+                            <span className="text-[#b91c1c]">
                                 {t.mapAccent}
                             </span>
                         </h2>
                     </div>
-                    <p className="max-w-md text-xs leading-relaxed text-forest/70 sm:text-sm">
+                    <p className="max-w-md text-xs leading-relaxed text-[#241416]/70 sm:text-sm">
                         {t.mapSub}
                     </p>
                 </div>
 
                 <div className="mt-7 grid gap-5 lg:grid-cols-[1.25fr_0.95fr]">
                     {/* Left: Custom Designed Architectural Map of Erode */}
-                    <div className="relative h-[320px] overflow-hidden rounded-3xl border border-beige-deep bg-[#eef3e8] shadow-md sm:h-[370px]">
+                    <div className="relative h-[320px] overflow-hidden rounded-3xl border border-[#e4d8ca] bg-[#f4ece2] shadow-md sm:h-[370px]">
                         {/* Custom SVG Roads, Cauvery River & Topographic Rings */}
                         <svg
                             viewBox="0 0 600 380"
@@ -1245,39 +1243,39 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
                             aria-hidden="true"
                             className="absolute inset-0 h-full w-full"
                         >
-                            <rect width="600" height="380" fill="#eef3e8" />
-                            {/* Topographic sage rings */}
-                            <circle cx="290" cy="185" r="155" fill="none" stroke="#dce5d2" strokeWidth="1.5" strokeDasharray="5 5" />
-                            <circle cx="290" cy="185" r="95" fill="none" stroke="#d5e0ca" strokeWidth="1.5" />
+                            <rect width="600" height="380" fill="#f4ece2" />
+                            {/* Topographic cream-rose rings */}
+                            <circle cx="290" cy="185" r="155" fill="none" stroke="#e5d5cd" strokeWidth="1.5" strokeDasharray="5 5" />
+                            <circle cx="290" cy="185" r="95" fill="none" stroke="#dfcbc4" strokeWidth="1.5" />
                             {/* Cauvery River Ribbon */}
                             <path
                                 d="M465 -10 C425 70, 470 140, 445 215 C425 275, 480 325, 515 390"
                                 fill="none"
-                                stroke="#bfd6cc"
+                                stroke="#c4d9d8"
                                 strokeWidth="18"
                                 strokeLinecap="round"
                             />
                             <path
                                 d="M465 -10 C425 70, 470 140, 445 215 C425 275, 480 325, 515 390"
                                 fill="none"
-                                stroke="#d9eae2"
-                                strokeWidth="6"
+                                stroke="#dff0ee"
+                                strokeWidth="5"
                                 strokeLinecap="round"
                             />
                             {/* Key Highway & Ring Road Corridors */}
-                            <path d="M50 285 L220 175 L340 175 L460 65" fill="none" stroke="#d8cfb9" strokeWidth="6" strokeLinecap="round" />
-                            <path d="M190 40 L215 175 L300 275 L475 305" fill="none" stroke="#e4dcc9" strokeWidth="4.5" strokeLinecap="round" />
-                            <path d="M120 165 Q280 95 430 165" fill="none" stroke="#d8cfb9" strokeWidth="3" strokeDasharray="6 4" />
+                            <path d="M50 285 L220 175 L340 175 L460 65" fill="none" stroke="#dfcec4" strokeWidth="6" strokeLinecap="round" />
+                            <path d="M190 40 L215 175 L300 275 L475 305" fill="none" stroke="#e7dad1" strokeWidth="4.5" strokeLinecap="round" />
+                            <path d="M120 165 Q280 95 430 165" fill="none" stroke="#d9c3ba" strokeWidth="3" strokeDasharray="6 4" />
                         </svg>
 
                         {/* Compass & River Labels */}
-                        <div className="pointer-events-none absolute left-4 top-4 rounded-full border border-beige-deep bg-cream/90 px-3 py-1 text-[10px] font-bold tracking-wider text-forest uppercase backdrop-blur">
+                        <div className="pointer-events-none absolute left-4 top-4 rounded-full border border-[#e4d8ca] bg-white/90 px-3 py-1 text-[10px] font-bold tracking-wider text-[#241416] uppercase backdrop-blur">
                             Erode · Kongu Corridor
                         </div>
-                        <div className="pointer-events-none absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-beige-deep bg-cream/90 text-[10px] font-extrabold text-olive">
+                        <div className="pointer-events-none absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-[#e4d8ca] bg-white/90 text-[10px] font-extrabold text-[#8c1d2b]">
                             N
                         </div>
-                        <span className="pointer-events-none absolute bottom-3 right-4 rounded-full bg-white/75 px-2.5 py-0.5 text-[10px] font-semibold text-olive">
+                        <span className="pointer-events-none absolute bottom-3 right-4 rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#8c1d2b]">
                             Cauvery Belt
                         </span>
 
@@ -1296,19 +1294,19 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
                                     style={{ left: coords.left, top: coords.top }}
                                     className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold shadow-md transition ${
                                         isActive
-                                            ? 'z-20 scale-105 border-cream bg-forest text-cream ring-4 ring-sage/35'
-                                            : 'z-10 border-beige-deep bg-cream/95 text-forest hover:bg-sage-mist'
+                                            ? 'z-20 scale-105 border-white bg-[#8c1d2b] text-white ring-4 ring-[#b91c1c]/25'
+                                            : 'z-10 border-[#e4d8ca] bg-white text-[#241416] hover:border-[#8c1d2b]'
                                     }`}
                                 >
                                     <span
                                         className={`h-2 w-2 rounded-full ${
-                                            isActive ? 'bg-sage-mist' : 'bg-olive'
+                                            isActive ? 'bg-white' : 'bg-[#b91c1c]'
                                         }`}
                                     />
                                     <span>{trLocality(loc.name, lang)}</span>
                                     <span
                                         className={`rounded-full px-1.5 py-0.5 font-sans text-[10px] font-extrabold tabular-nums ${
-                                            isActive ? 'bg-sage text-cream' : 'bg-sage-mist text-forest'
+                                            isActive ? 'bg-white text-[#8c1d2b]' : 'bg-[#fae8ea] text-[#8c1d2b]'
                                         }`}
                                     >
                                         {loc.count}
@@ -1319,13 +1317,13 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
                     </div>
 
                     {/* Right: Location List with Listing Counts */}
-                    <div className="flex flex-col justify-between rounded-3xl border border-beige-deep bg-cream-soft p-4 shadow-md sm:p-5">
+                    <div className="flex flex-col justify-between rounded-3xl border border-[#e4d8ca] bg-white p-4 shadow-md sm:p-5">
                         <div>
-                            <div className="flex items-center justify-between border-b border-beige-deep pb-3">
-                                <span className="text-xs font-bold tracking-wider text-olive uppercase">
+                            <div className="flex items-center justify-between border-b border-[#e4d8ca] pb-3">
+                                <span className="text-xs font-bold tracking-wider text-[#8c1d2b] uppercase">
                                     {t.localityLabel}
                                 </span>
-                                <span className="text-xs font-bold text-forest/65">
+                                <span className="text-xs font-bold text-[#241416]/60">
                                     {t.listedSuffix}
                                 </span>
                             </div>
@@ -1340,21 +1338,21 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
                                             onClick={() => setActiveLoc(loc.name)}
                                             className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
                                                 isActive
-                                                    ? 'border-olive bg-sage-mist/70 shadow-sm'
-                                                    : 'border-beige-deep/70 bg-white hover:bg-beige/40'
+                                                    ? 'border-[#8c1d2b] bg-[#fae8ea]/75 shadow-sm'
+                                                    : 'border-[#e4d8ca] bg-[#faf7f2] hover:border-[#8c1d2b]/40'
                                             }`}
                                         >
                                             <div className="flex items-center gap-2.5">
                                                 <Icon
                                                     path={icons.pin}
-                                                    className={`h-4 w-4 ${isActive ? 'text-forest' : 'text-olive'}`}
+                                                    className={`h-4 w-4 ${isActive ? 'text-[#8c1d2b]' : 'text-[#b91c1c]'}`}
                                                 />
-                                                <span className="text-sm font-bold text-forest">
+                                                <span className="text-sm font-bold text-[#241416]">
                                                     {trLocality(loc.name, lang)}
                                                 </span>
                                             </div>
 
-                                            <span className="rounded-full bg-forest px-2.5 py-1 font-sans text-[11px] font-extrabold tabular-nums text-cream">
+                                            <span className="rounded-full bg-[#8c1d2b] px-2.5 py-1 font-sans text-[11px] font-extrabold tabular-nums text-white">
                                                 {loc.count} {t.listedSuffix}
                                             </span>
                                         </button>
@@ -1364,12 +1362,12 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
                         </div>
 
                         {/* Selected Area Quick Action */}
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-forest p-3.5 text-cream">
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#8c1d2b] p-3.5 text-white">
                             <div>
-                                <p className="text-[10px] font-semibold text-sage-mist uppercase">
+                                <p className="text-[10px] font-bold text-[#fecaca] uppercase">
                                     {trLocality(currentLoc, lang)}
                                 </p>
-                                <p className="font-sans text-sm font-extrabold tabular-nums">
+                                <p className="font-sans text-sm font-extrabold tabular-nums text-white">
                                     {currentCount} {t.listedSuffix}
                                 </p>
                             </div>
@@ -1377,7 +1375,7 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
                             <button
                                 type="button"
                                 onClick={() => onSelectLocality(currentLoc)}
-                                className="inline-flex items-center gap-1.5 rounded-full bg-cream px-4 py-2 text-xs font-bold text-forest transition hover:bg-sage-mist"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#8c1d2b] transition hover:bg-[#fae8ea]"
                             >
                                 {t.viewAreaProperties} {trLocality(currentLoc, lang)}
                                 <Icon path={icons.arrow} className="h-3.5 w-3.5" />
@@ -1395,64 +1393,170 @@ function ErodeMapSection({ lang, projects, onSelectLocality }) {
 function About({ lang }) {
     const t = copy[lang];
     return (
-        <section id="about" className="bg-forest py-12 text-cream lg:py-16">
-            <div className="mx-auto grid max-w-[1180px] items-center gap-8 px-4 sm:px-6 lg:grid-cols-2">
-                <div className="relative">
-                    <img
-                        src="/images/apartment.png"
-                        alt="Curated residential building"
-                        className="h-[280px] w-full rounded-2xl object-cover shadow-xl sm:h-[340px]"
-                    />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-beige-deep bg-cream/95 px-4 py-3 text-forest shadow-xl backdrop-blur sm:right-auto sm:w-64">
-                        <div>
-                            <div className="font-display text-2xl font-bold leading-none">{t.aboutBadgeNum}</div>
-                            <div className="mt-0.5 text-[11px] text-forest/65">{t.aboutBadgeLabel}</div>
+        <section id="about" className="bg-white py-12 text-[#241416] lg:py-16">
+            <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
+                <div className="grid items-center gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+                    {/* Broker Profile Card with Portrait & Experience Stats */}
+                    <div className="rounded-3xl border border-[#e4d8ca] bg-[#faf7f2] p-3.5 shadow-xl sm:p-4">
+                        <div className="relative overflow-hidden rounded-2xl">
+                            <img
+                                src="/images/broker-avatar.jpg"
+                                alt={t.brokerName}
+                                className="h-[300px] w-full object-cover object-top sm:h-[360px]"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#241416]/90 via-[#241416]/55 to-transparent p-4 pt-14 text-white">
+                                <span className="inline-block rounded-full bg-[#b91c1c] px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                                    {t.trustedBroker}
+                                </span>
+                                <h3 className="mt-1.5 font-sans text-xl font-extrabold leading-tight text-white">
+                                    {t.brokerName}
+                                </h3>
+                                <p className="text-xs font-medium text-white/80">{t.brokerRole}</p>
+                            </div>
                         </div>
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-forest text-cream">
-                            <Icon path={icons.shield} className="h-4 w-4" />
-                        </span>
+
+                        <div className="mt-3 grid grid-cols-2 gap-2.5">
+                            <div className="rounded-2xl border border-[#e4d8ca] bg-white px-3.5 py-3">
+                                <div className="font-cond text-2xl font-extrabold leading-none text-[#8c1d2b]">
+                                    {t.brokerExpNum}
+                                </div>
+                                <div className="mt-1 text-[11px] font-semibold text-[#241416]/70">
+                                    {t.brokerExpLabel}
+                                </div>
+                            </div>
+                            <div className="rounded-2xl border border-[#e4d8ca] bg-white px-3.5 py-3">
+                                <div className="font-cond text-2xl font-extrabold leading-none text-[#8c1d2b]">
+                                    {t.brokerDealsNum}
+                                </div>
+                                <div className="mt-1 text-[11px] font-semibold text-[#241416]/70">
+                                    {t.brokerDealsLabel}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Advisory Details + Service Cities */}
+                    <div>
+                        <p
+                            className={`font-bold text-[#8c1d2b] uppercase ${
+                                lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
+                            }`}
+                        >
+                            {t.aboutKicker}
+                        </p>
+                        <h2
+                            className={`mt-2 text-[#241416] ${
+                                lang === 'ta'
+                                    ? 'font-sans text-xl font-extrabold leading-[1.22] sm:text-2xl'
+                                    : 'font-cond text-3xl font-extrabold uppercase leading-[1.04] tracking-wide sm:text-4xl'
+                            }`}
+                        >
+                            {t.aboutTitle}
+                            <br />
+                            <span className="text-[#b91c1c]">{t.aboutAccent}</span>
+                        </h2>
+                        <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#241416]/75 sm:text-base">
+                            {t.aboutBody}
+                        </p>
+
+                        {/* Cities & Towns Served */}
+                        <div className="mt-5 rounded-2xl border border-[#e4d8ca] bg-[#faf7f2] p-4">
+                            <p className="text-[11px] font-extrabold tracking-wider text-[#8c1d2b] uppercase">
+                                {t.serviceCitiesLabel}
+                            </p>
+                            <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                {t.serviceCities.map((city) => (
+                                    <span
+                                        key={city}
+                                        className="inline-flex items-center gap-1 rounded-full border border-[#e4d8ca] bg-white px-3 py-1 text-xs font-bold text-[#241416]"
+                                    >
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#b91c1c]" />
+                                        {city}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+
+                        <ul className="mt-5 space-y-2.5">
+                            {t.aboutPoints.map((point) => (
+                                <li key={point} className="flex items-start gap-3 text-sm font-medium text-[#241416]/85">
+                                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#fae8ea] text-[#b91c1c]">
+                                        <Icon path={icons.check} className="h-3 w-3" />
+                                    </span>
+                                    {point}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <a
+                            href="#contact"
+                            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#8c1d2b] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#b91c1c]"
+                        >
+                            {t.aboutCta}
+                            <Icon path={icons.arrow} className="h-4 w-4" />
+                        </a>
                     </div>
                 </div>
 
-                <div>
-                    <p className={`font-bold text-sage uppercase ${
-                        lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
-                    }`}>
-                        {t.aboutKicker}
-                    </p>
-                    <h2 className={`mt-2 ${
-                        lang === 'ta'
-                            ? 'font-sans text-xl font-bold leading-[1.22] sm:text-2xl'
-                            : 'font-display text-3xl font-bold leading-[1.05] sm:text-4xl'
-                    }`}>
-                        {t.aboutTitle}
-                        <br />
-                        <span className={lang === 'ta' ? 'text-sage-mist' : 'italic text-sage-mist'}>
-                            {t.aboutAccent}
-                        </span>
-                    </h2>
-                    <p className="mt-5 max-w-lg text-sm leading-relaxed text-cream/75 sm:text-base">
-                        {t.aboutBody}
-                    </p>
+                {/* Client Testimonials Grid */}
+                <div className="mt-12 border-t border-[#e4d8ca] pt-10">
+                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                        <div>
+                            <p
+                                className={`font-bold text-[#8c1d2b] uppercase ${
+                                    lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
+                                }`}
+                            >
+                                {t.testimonialsKicker}
+                            </p>
+                            <h3
+                                className={`mt-1.5 text-[#241416] ${
+                                    lang === 'ta'
+                                        ? 'font-sans text-xl font-extrabold sm:text-2xl'
+                                        : 'font-cond text-2xl font-extrabold uppercase tracking-wide sm:text-3xl'
+                                }`}
+                            >
+                                {t.testimonialsTitle}
+                            </h3>
+                        </div>
+                    </div>
 
-                    <ul className="mt-7 space-y-3">
-                        {t.aboutPoints.map((point) => (
-                            <li key={point} className="flex items-start gap-3 text-sm text-cream/85">
-                                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sage/30 text-sage-mist">
-                                    <Icon path={icons.check} className="h-3 w-3" />
-                                </span>
-                                {point}
-                            </li>
+                    <div className="mt-6 grid gap-4 md:grid-cols-3">
+                        {t.testimonials.map((item) => (
+                            <article
+                                key={item.name}
+                                className="flex flex-col justify-between rounded-2xl border border-[#e4d8ca] bg-[#faf7f2] p-5 shadow-sm"
+                            >
+                                <div>
+                                    <div className="flex items-center gap-1 text-[#b91c1c]" aria-label="5 out of 5 stars">
+                                        {[0, 1, 2, 3, 4].map((star) => (
+                                            <svg key={star} viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.11 3.417a1 1 0 0 0 .95.69h3.593c.969 0 1.371 1.24.588 1.81l-2.907 2.112a1 1 0 0 0-.364 1.118l1.11 3.417c.3.921-.755 1.688-1.54 1.118l-2.907-2.112a1 1 0 0 0-1.176 0l-2.907 2.112c-.784.57-1.838-.197-1.539-1.118l1.11-3.417a1 1 0 0 0-.364-1.118L2.81 8.844c-.783-.57-.38-1.81.588-1.81h3.593a1 1 0 0 0 .95-.69l1.11-3.417Z" />
+                                            </svg>
+                                        ))}
+                                    </div>
+
+                                    <p className="mt-3 text-sm leading-relaxed text-[#241416]/85">
+                                        &ldquo;{item.quote}&rdquo;
+                                    </p>
+                                </div>
+
+                                <div className="mt-4 flex items-center gap-3 border-t border-[#e4d8ca] pt-3.5">
+                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#8c1d2b] text-xs font-extrabold text-white">
+                                        {item.name.slice(0, 1)}
+                                    </span>
+                                    <div className="min-w-0">
+                                        <p className="truncate text-sm font-extrabold text-[#241416]">
+                                            {item.name}
+                                        </p>
+                                        <span className="inline-block rounded-full bg-[#fae8ea] px-2.5 py-0.5 text-[10px] font-bold text-[#8c1d2b]">
+                                            {item.deal}
+                                        </span>
+                                    </div>
+                                </div>
+                            </article>
                         ))}
-                    </ul>
-
-                    <a
-                        href="#contact"
-                        className="mt-8 inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-forest transition hover:bg-sage-mist"
-                    >
-                        {t.aboutCta}
-                        <Icon path={icons.arrow} className="h-4 w-4" />
-                    </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1496,71 +1600,79 @@ function Contact({ lang, interest, message, setMessage }) {
     }
 
     const inputClass =
-        'w-full rounded-2xl border border-beige-deep bg-cream-soft px-4 py-3 text-sm text-forest outline-none transition placeholder:text-forest/35 focus:border-olive';
+        'w-full rounded-2xl border border-[#e4d8ca] bg-[#faf7f2] px-4 py-3 text-sm text-[#241416] outline-none transition placeholder:text-[#241416]/40 focus:border-[#8c1d2b] focus:bg-white';
 
     return (
-        <section id="contact" className="bg-beige/70 py-12 lg:py-16">
+        <section id="contact" className="border-t border-[#e4d8ca] bg-[#faf7f2] py-12 text-[#241416] lg:py-16">
             <div className="mx-auto grid max-w-[1180px] gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr]">
                 <div>
-                    <p className={`font-bold text-olive uppercase ${
+                    <p className={`font-bold text-[#8c1d2b] uppercase ${
                         lang === 'ta' ? 'text-[10px] tracking-[0.12em]' : 'text-[10px] tracking-[0.3em]'
                     }`}>
                         {t.contactKicker}
                     </p>
-                    <h2 className={`mt-2 text-forest ${
+                    <h2 className={`mt-2 text-[#241416] ${
                         lang === 'ta'
                             ? 'font-sans text-xl font-bold leading-[1.22] sm:text-2xl'
-                            : 'font-display text-3xl font-bold leading-[1.05] sm:text-4xl'
+                            : 'font-cond text-3xl font-bold uppercase leading-[1.06] tracking-wide sm:text-4xl'
                     }`}>
                         {t.contactTitle}
                         <br />
-                        <span className={lang === 'ta' ? 'text-olive' : 'italic text-olive'}>
+                        <span className="text-[#b91c1c]">
                             {t.contactAccent}
                         </span>
                     </h2>
-                    <p className="mt-5 max-w-md text-sm leading-relaxed text-forest/75">
+                    <p className="mt-5 max-w-md text-sm leading-relaxed text-[#241416]/75">
                         {t.contactBody}
                     </p>
 
                     <div className="mt-8 space-y-4">
-                        <a href="tel:+919000000000" className="flex items-center gap-3 text-sm text-forest/85 hover:text-forest">
-                            <span className="grid h-11 w-11 place-items-center rounded-full bg-cream text-olive shadow-sm">
+                        <a href={`tel:${BROKER_PHONE.replace(/\s+/g, '')}`} className="flex items-center gap-3 text-sm text-[#241416]/85 hover:text-[#8c1d2b]">
+                            <span className="grid h-11 w-11 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#8c1d2b] shadow-sm">
                                 <Icon path={icons.phone} className="h-4 w-4" />
                             </span>
                             <span>
-                                <span className="block text-[10px] tracking-widest text-forest/50 uppercase">{t.callLabel}</span>
-                                +91 90000 00000
+                                <span className="block text-[10px] tracking-widest text-[#241416]/50 uppercase">{t.callLabel}</span>
+                                {BROKER_PHONE}
                             </span>
                         </a>
-                        <a href="mailto:hello@aureliaestates.in" className="flex items-center gap-3 text-sm text-forest/85 hover:text-forest">
-                            <span className="grid h-11 w-11 place-items-center rounded-full bg-cream text-olive shadow-sm">
+                        <a href={`mailto:${BROKER_EMAIL}`} className="flex items-center gap-3 text-sm text-[#241416]/85 hover:text-[#8c1d2b]">
+                            <span className="grid h-11 w-11 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#8c1d2b] shadow-sm">
                                 <Icon path={icons.mail} className="h-4 w-4" />
                             </span>
                             <span>
-                                <span className="block text-[10px] tracking-widest text-forest/50 uppercase">{t.emailLabel}</span>
-                                hello@aureliaestates.in
+                                <span className="block text-[10px] tracking-widest text-[#241416]/50 uppercase">{t.emailLabel}</span>
+                                {BROKER_EMAIL}
                             </span>
                         </a>
-                        <div className="flex items-center gap-3 text-sm text-forest/85">
-                            <span className="grid h-11 w-11 place-items-center rounded-full bg-cream text-olive shadow-sm">
+                        <a
+                            href={BROKER_MAPS_URL}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center gap-3 text-sm text-[#241416]/85 hover:text-[#8c1d2b]"
+                        >
+                            <span className="grid h-11 w-11 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#8c1d2b] shadow-sm">
                                 <Icon path={icons.pin} className="h-4 w-4" />
                             </span>
                             <span>
-                                <span className="block text-[10px] tracking-widest text-forest/50 uppercase">{t.officeLabel}</span>
+                                <span className="block text-[10px] tracking-widest text-[#241416]/50 uppercase">{t.officeLabel}</span>
                                 {t.officeAddress}
+                                <span className="mt-0.5 block text-[11px] font-bold text-[#8c1d2b]">
+                                    {t.directionsBtn} →
+                                </span>
                             </span>
-                        </div>
+                        </a>
                     </div>
                 </div>
 
                 <form
                     onSubmit={submit}
-                    className="rounded-2xl border border-beige-deep bg-cream p-5 shadow-lg sm:p-6"
+                    className="rounded-3xl border border-[#e4d8ca] bg-white p-5 shadow-lg sm:p-6"
                 >
                     {interest && (
-                        <p className="mb-5 rounded-2xl border border-sage/30 bg-sage-mist/60 px-4 py-3 text-xs text-forest">
+                        <p className="mb-5 rounded-2xl border border-[#8c1d2b]/25 bg-[#fae8ea] px-4 py-3 text-xs text-[#241416]">
                             {t.enquiringAbout}{' '}
-                            <span className="font-semibold">
+                            <span className="font-bold text-[#8c1d2b]">
                                 {interest.listing_code ? `${interest.listing_code} · ` : ''}
                                 {trListing(interest, lang).title}
                             </span>
@@ -1569,7 +1681,7 @@ function Contact({ lang, interest, message, setMessage }) {
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         <label className="block sm:col-span-1">
-                            <span className="mb-1.5 block text-xs font-semibold text-forest/75">{t.nameLabel}</span>
+                            <span className="mb-1.5 block text-xs font-semibold text-[#241416]/75">{t.nameLabel}</span>
                             <input
                                 ref={nameRef}
                                 value={form.name}
@@ -1580,7 +1692,7 @@ function Contact({ lang, interest, message, setMessage }) {
                             />
                         </label>
                         <label className="block sm:col-span-1">
-                            <span className="mb-1.5 block text-xs font-semibold text-forest/75">{t.phoneLabel}</span>
+                            <span className="mb-1.5 block text-xs font-semibold text-[#241416]/75">{t.phoneLabel}</span>
                             <input
                                 value={form.phone}
                                 onChange={update('phone')}
@@ -1589,7 +1701,7 @@ function Contact({ lang, interest, message, setMessage }) {
                             />
                         </label>
                         <label className="block sm:col-span-2">
-                            <span className="mb-1.5 block text-xs font-semibold text-forest/75">{t.emailFieldLabel}</span>
+                            <span className="mb-1.5 block text-xs font-semibold text-[#241416]/75">{t.emailFieldLabel}</span>
                             <input
                                 type="email"
                                 value={form.email}
@@ -1600,7 +1712,7 @@ function Contact({ lang, interest, message, setMessage }) {
                             />
                         </label>
                         <label className="block sm:col-span-2">
-                            <span className="mb-1.5 block text-xs font-semibold text-forest/75">{t.messageLabel}</span>
+                            <span className="mb-1.5 block text-xs font-semibold text-[#241416]/75">{t.messageLabel}</span>
                             <textarea
                                 value={message}
                                 onChange={(e) => setMessage(e.target.value)}
@@ -1615,14 +1727,14 @@ function Contact({ lang, interest, message, setMessage }) {
                     <button
                         type="submit"
                         disabled={status === 'sending'}
-                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-cream transition hover:bg-forest-soft disabled:opacity-60 sm:w-auto"
+                        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#b91c1c] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#8c1d2b] disabled:opacity-60 sm:w-auto"
                     >
                         {status === 'sending' ? t.sending : t.sendEnquiry}
                         <Icon path={icons.arrow} className="h-4 w-4" />
                     </button>
 
                     {status === 'success' && (
-                        <p className="mt-4 rounded-2xl border border-sage bg-sage-mist px-4 py-3 text-sm text-forest">
+                        <p className="mt-4 rounded-2xl border border-[#8c1d2b]/30 bg-[#fae8ea] px-4 py-3 text-sm text-[#8c1d2b]">
                             {feedback}
                         </p>
                     )}
@@ -1642,16 +1754,18 @@ function Contact({ lang, interest, message, setMessage }) {
 function Footer({ lang, onNavigate, onOpenAdmin }) {
     const t = copy[lang];
     return (
-        <footer className="bg-[#162019] text-cream">
-            <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-cream/65 sm:flex-row sm:px-6">
+        <footer className="border-t border-[#6e1520] bg-[#4d0d15] text-white">
+            <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/75 sm:flex-row sm:px-6">
                 <div className="flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-cream font-display text-lg font-bold text-forest">
-                        AE
+                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-[#8c1d2b]">
+                        <Icon path={icons.home} className="h-4 w-4" />
                     </span>
-                    <span className="font-display text-lg font-bold tracking-[0.18em] text-cream">AURELIA ESTATES</span>
+                    <span className="font-sans text-sm font-extrabold tracking-wide text-white">
+                        AURELIA<span className="text-[#fca5a5]">ESTATES</span>
+                    </span>
                 </div>
                 <p>© {new Date().getFullYear()} Aurelia Estates · {t.footerTagline}</p>
-                <div className="flex flex-wrap items-center justify-center gap-5">
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
                     {t.nav.map((l) => (
                         <a
                             key={l.href}
@@ -1662,7 +1776,7 @@ function Footer({ lang, onNavigate, onOpenAdmin }) {
                                     onNavigate(l.href);
                                 }
                             }}
-                            className="transition hover:text-cream"
+                            className="shrink-0 whitespace-nowrap transition hover:text-white"
                         >
                             {l.label}
                         </a>
@@ -1670,7 +1784,7 @@ function Footer({ lang, onNavigate, onOpenAdmin }) {
                     <button
                         type="button"
                         onClick={onOpenAdmin}
-                        className="rounded-full border border-sage/40 px-3 py-1 font-bold text-sage-mist transition hover:bg-sage/20 hover:text-cream"
+                        className="shrink-0 whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-3.5 py-1 font-bold text-white transition hover:bg-white hover:text-[#8c1d2b]"
                     >
                         {t.adminBtn}
                     </button>
@@ -1698,6 +1812,7 @@ function PropertyDetailView({
     onOpenAdmin,
 }) {
     const [activePhoto, setActivePhoto] = useState(0);
+    const [lightboxOpen, setLightboxOpen] = useState(false);
     const [formTab, setFormTab] = useState('visit'); // visit | callback
     const [visitDate, setVisitDate] = useState('');
     const [cbName, setCbName] = useState('');
@@ -1706,12 +1821,14 @@ function PropertyDetailView({
     const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
     const [formFeedback, setFormFeedback] = useState('');
     const [copied, setCopied] = useState(false);
+    const touchXRef = useRef(null);
 
     const photos = useMemo(() => getPropertyPhotos(property), [property]);
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setActivePhoto(0);
+        setLightboxOpen(false);
         setFormTab('visit');
         setVisitDate('');
         setCbName('');
@@ -1721,6 +1838,22 @@ function PropertyDetailView({
         setFormFeedback('');
         setCopied(false);
     }, [property.id]);
+
+    useEffect(() => {
+        if (!lightboxOpen) return undefined;
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        function onKey(e) {
+            if (e.key === 'Escape') setLightboxOpen(false);
+            if (e.key === 'ArrowRight') setActivePhoto((i) => (i + 1) % photos.length);
+            if (e.key === 'ArrowLeft') setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
+        }
+        window.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = prev;
+            window.removeEventListener('keydown', onKey);
+        };
+    }, [lightboxOpen, photos.length]);
 
     const t = copy[lang];
     const display = trListing(property, lang);
@@ -1732,7 +1865,7 @@ function PropertyDetailView({
             ? [
                   `${trFacing(property.facing || 'East', lang)} பார்த்த வாஸ்து அமைப்பு`,
                   `${trApproval(property.approval || 'Clear Title', lang)} சரிபார்க்கப்பட்ட பதிவு`,
-                  'உரிமையாளருடன் நேரடி சந்திப்பு & தளப் பார்வை',
+                  'நம்பகமான புரோக்கர் மூலம் நேரடித் தளப் பார்வை',
                   property.type === 'Farmland'
                       ? 'வளமான மண், வேலி & நீர்ப்பாசன வசதி'
                       : property.type === 'DTCP Plot'
@@ -1744,7 +1877,7 @@ function PropertyDetailView({
             : [
                   `${property.facing || 'East'} Facing Vaastu Orientation`,
                   `${property.approval || 'Clear Title'} Verified Record`,
-                  'Direct Owner Contact & Site Tour',
+                  'Trusted Broker Verification & Site Tour',
                   property.type === 'Farmland'
                       ? 'Fertile Soil, Fencing & Water Source'
                       : property.type === 'DTCP Plot'
@@ -1807,35 +1940,36 @@ function PropertyDetailView({
         'w-full rounded-lg border border-beige-deep bg-cream-soft px-3 py-1.5 text-xs font-medium text-forest outline-none transition placeholder:text-forest/40 focus:border-olive focus:bg-white';
 
     return (
-        <div className="min-h-screen w-full bg-white text-forest">
-            {/* Full-Cover Sticky Top Bar (Matches #1e2b22 Web Theme Status Bar) */}
-            <div className="sticky top-0 z-30 border-b border-sage/25 bg-forest text-cream backdrop-blur-md">
-                <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-8 lg:px-10">
-                    <div className="flex items-center gap-3">
+        <div className="min-h-screen w-full overflow-x-hidden bg-white text-forest">
+            <DemoNoticeBanner lang={lang} />
+            {/* Full-Cover Sticky Top Bar (Matches #8c1d2b Crimson Theme Status Bar) */}
+            <div className="sticky top-0 z-30 border-b border-white/15 bg-[#8c1d2b] text-white backdrop-blur-md">
+                <div className="flex w-full items-center justify-between gap-2 px-3 py-2.5 sm:px-8 sm:py-3 lg:px-10">
+                    <div className="flex min-w-0 items-center gap-2.5">
                         <button
                             type="button"
                             onClick={onBack}
-                            className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-1.5 text-xs font-bold text-forest shadow-sm transition hover:bg-sage-mist"
+                            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#8c1d2b] shadow-sm transition hover:bg-[#fae8ea]"
                         >
                             <Icon path={icons.arrowLeft} className="h-3.5 w-3.5" />
                             {t.backBtn}
                         </button>
-                        <div className="hidden items-center gap-2 text-xs font-medium text-cream/70 sm:flex">
+                        <div className="hidden items-center gap-2 text-xs font-medium text-white/80 sm:flex">
                             <span>{trLocality(property.locality || 'Erode', lang)}</span>
                             <span>/</span>
-                            <span className="font-bold text-sage-mist">
+                            <span className="font-bold text-[#fecaca]">
                                 {property.listing_code || `AE-${property.id}`}
                             </span>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5">
-                        <div className="flex items-center rounded-full border border-sage/40 bg-forest-soft p-1 text-[11px] font-bold">
+                    <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex items-center rounded-full border border-white/25 bg-[#68131e] p-0.5 text-[11px] font-bold">
                             <button
                                 type="button"
                                 onClick={() => setLang('en')}
-                                className={`rounded-full px-2.5 py-0.5 transition ${
-                                    lang === 'en' ? 'bg-sage text-cream' : 'text-cream/75 hover:text-cream'
+                                className={`whitespace-nowrap rounded-full px-2.5 py-0.5 transition ${
+                                    lang === 'en' ? 'bg-white text-[#8c1d2b]' : 'text-white/80 hover:text-white'
                                 }`}
                             >
                                 EN
@@ -1843,8 +1977,8 @@ function PropertyDetailView({
                             <button
                                 type="button"
                                 onClick={() => setLang('ta')}
-                                className={`rounded-full px-2.5 py-0.5 transition ${
-                                    lang === 'ta' ? 'bg-sage text-cream' : 'text-cream/75 hover:text-cream'
+                                className={`whitespace-nowrap rounded-full px-2.5 py-0.5 transition ${
+                                    lang === 'ta' ? 'bg-white text-[#8c1d2b]' : 'text-white/80 hover:text-white'
                                 }`}
                             >
                                 தமிழ்
@@ -1854,10 +1988,10 @@ function PropertyDetailView({
                         <button
                             type="button"
                             onClick={() => onToggleSave(property.id)}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
+                            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition ${
                                 saved
-                                    ? 'border-sage bg-sage text-cream'
-                                    : 'border-cream/30 bg-forest-soft text-cream hover:bg-olive'
+                                    ? 'border-white bg-white text-[#8c1d2b]'
+                                    : 'border-white/35 bg-white/10 text-white hover:bg-white/20'
                             }`}
                         >
                             <Icon path={icons.heart} className="h-3.5 w-3.5" fill={saved ? 'currentColor' : 'none'} />
@@ -1867,12 +2001,24 @@ function PropertyDetailView({
                 </div>
             </div>
 
-            <main className="w-full px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
-                <div className="grid gap-6 lg:grid-cols-[1.85fr_0.72fr] lg:items-start">
+            <main className="w-full overflow-x-hidden px-3.5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-8">
+                <div className="grid gap-5 lg:grid-cols-[1.85fr_0.72fr] lg:items-start lg:gap-6">
                     {/* Left Column — Original Aspect-Ratio Gallery & Property Specs */}
-                    <div>
-                        <div className="overflow-hidden rounded-3xl border border-beige-deep bg-forest shadow-lg">
-                            <div className="relative flex h-64 items-center justify-center overflow-hidden bg-forest sm:h-[420px] lg:h-[460px]">
+                    <div className="min-w-0 w-full">
+                        <div className="overflow-hidden rounded-2xl border border-beige-deep bg-forest shadow-lg sm:rounded-3xl">
+                            <div
+                                onClick={() => setLightboxOpen(true)}
+                                role="button"
+                                tabIndex={0}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setLightboxOpen(true);
+                                    }
+                                }}
+                                aria-label="Open photo in full screen"
+                                className="group relative flex h-56 cursor-zoom-in items-center justify-center overflow-hidden bg-forest sm:h-[420px] lg:h-[460px]"
+                            >
                                 <img
                                     src={photos[activePhoto % photos.length]}
                                     alt=""
@@ -1882,20 +2028,25 @@ function PropertyDetailView({
                                 <img
                                     src={photos[activePhoto % photos.length]}
                                     alt={`${property.title} photo ${activePhoto + 1}`}
-                                    className="relative z-[1] max-h-full max-w-full object-contain transition duration-500"
+                                    className="relative z-[1] max-h-full max-w-full object-contain transition duration-500 group-hover:scale-[1.01]"
                                 />
-                                <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
-                                    <span className="rounded-full bg-forest px-3.5 py-1 text-[11px] font-bold tracking-wider text-cream uppercase shadow">
+                                <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
+                                    <span className="rounded-full bg-forest px-3 py-1 text-[10px] font-bold tracking-wider text-cream uppercase shadow sm:px-3.5 sm:text-[11px]">
                                         {trStatus(property.status, lang)}
                                     </span>
                                     {property.listing_code && (
-                                        <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold tabular-nums text-forest shadow backdrop-blur">
+                                        <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold tabular-nums text-forest shadow backdrop-blur sm:px-3 sm:text-[11px]">
                                             {property.listing_code}
                                         </span>
                                     )}
                                 </div>
 
-                                <span className="absolute bottom-4 right-4 z-10 rounded-full bg-white/95 px-3 py-1 text-xs font-bold tabular-nums text-forest shadow backdrop-blur">
+                                <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-[11px] font-bold text-white backdrop-blur transition group-hover:bg-[#8c1d2b] sm:bottom-4 sm:left-4">
+                                    <Icon path={icons.area} className="h-3 w-3" />
+                                    {t.fullScreenLabel}
+                                </span>
+
+                                <span className="absolute bottom-3 right-3 z-10 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold tabular-nums text-forest shadow backdrop-blur sm:bottom-4 sm:right-4 sm:px-3 sm:text-xs">
                                     {(activePhoto % photos.length) + 1} / {photos.length}
                                 </span>
 
@@ -1904,18 +2055,22 @@ function PropertyDetailView({
                                         <button
                                             type="button"
                                             aria-label="Previous photo"
-                                            onClick={() =>
-                                                setActivePhoto((i) => (i - 1 + photos.length) % photos.length)
-                                            }
-                                            className="absolute left-4 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-forest shadow-md transition hover:bg-white"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
+                                            }}
+                                            className="absolute left-3 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-forest shadow-md transition hover:bg-white sm:left-4 sm:h-10 sm:w-10"
                                         >
                                             <Icon path={icons.arrowLeft} className="h-4 w-4" />
                                         </button>
                                         <button
                                             type="button"
                                             aria-label="Next photo"
-                                            onClick={() => setActivePhoto((i) => (i + 1) % photos.length)}
-                                            className="absolute right-4 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-forest shadow-md transition hover:bg-white"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setActivePhoto((i) => (i + 1) % photos.length);
+                                            }}
+                                            className="absolute right-3 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-forest shadow-md transition hover:bg-white sm:right-4 sm:h-10 sm:w-10"
                                         >
                                             <Icon path={icons.arrow} className="h-4 w-4" />
                                         </button>
@@ -1975,12 +2130,23 @@ function PropertyDetailView({
                         </div>
 
                         {/* Title & Location */}
-                        <div className="mt-5 rounded-2xl border border-beige-deep bg-white p-6 shadow-sm">
-                            <span className="inline-block rounded-full bg-sage-mist px-3 py-1 text-[11px] font-bold text-olive uppercase">
-                                {trType(property.type, lang)}
-                            </span>
-                            <h1 className={`mt-3 font-bold leading-tight text-forest ${
-                                lang === 'ta' ? 'font-sans text-2xl sm:text-3xl' : 'font-display text-3xl sm:text-4xl'
+                        <div className="mt-4 rounded-2xl border border-beige-deep bg-white p-4 shadow-sm sm:mt-5 sm:p-6">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="inline-block rounded-full bg-sage-mist px-3 py-1 text-[11px] font-bold text-olive uppercase">
+                                    {trType(property.type, lang)}
+                                </span>
+                                {property.deal_status && property.deal_status !== 'Available' && (
+                                    <span
+                                        className={`inline-block rounded-full px-3 py-1 text-[11px] font-extrabold text-white uppercase ${
+                                            property.deal_status === 'Sold Out' ? 'bg-[#241416]' : 'bg-amber-600'
+                                        }`}
+                                    >
+                                        {trDealStatus(property.deal_status, lang)}
+                                    </span>
+                                )}
+                            </div>
+                            <h1 className={`mt-3 font-extrabold leading-tight tracking-tight text-forest ${
+                                lang === 'ta' ? 'font-sans text-2xl sm:text-3xl' : 'font-display text-3xl uppercase tracking-wide sm:text-4xl'
                             }`}>
                                 {display.title}
                             </h1>
@@ -1994,7 +2160,7 @@ function PropertyDetailView({
                         </div>
 
                         {/* Key Details Grid */}
-                        <div className="mt-5 rounded-2xl border border-beige-deep bg-white p-6 shadow-sm">
+                        <div className="mt-4 rounded-2xl border border-beige-deep bg-white p-4 shadow-sm sm:mt-5 sm:p-6">
                             <h2 className={`font-bold text-forest ${
                                 lang === 'ta' ? 'font-sans text-xl' : 'font-display text-2xl'
                             }`}>
@@ -2011,12 +2177,18 @@ function PropertyDetailView({
                                     <span className="block text-xs text-forest/55">{t.kdAvailable}</span>
                                     <span className="mt-1 block text-sm font-bold text-forest">
                                         {trStatus(property.status, lang)}
+                                        {property.deal_status && property.deal_status !== 'Available'
+                                            ? ` · ${trDealStatus(property.deal_status, lang)}`
+                                            : ''}
                                     </span>
                                 </div>
                                 <div>
                                     <span className="block text-xs text-forest/55">{t.kdArea}</span>
                                     <span className="mt-1 block font-sans text-sm font-bold tabular-nums text-forest">
                                         {property.area.toLocaleString('en-IN')} {t.sqftUnit}
+                                        {formatLandMetrics(property, lang)?.areaDisplay
+                                            ? ` (${formatLandMetrics(property, lang).areaDisplay})`
+                                            : ''}
                                     </span>
                                 </div>
                                 <div>
@@ -2046,7 +2218,7 @@ function PropertyDetailView({
                                 <div>
                                     <span className="block text-xs text-forest/55">{t.kdRate}</span>
                                     <span className="mt-1 block font-sans text-sm font-bold tabular-nums text-forest">
-                                        {perSqft || t.negotiable}
+                                        {formatLandMetrics(property, lang)?.perCent || perSqft || t.negotiable}
                                     </span>
                                 </div>
                                 <div>
@@ -2057,15 +2229,20 @@ function PropertyDetailView({
                         </div>
 
                         {/* About & Highlights */}
-                        <div className="mt-5 rounded-2xl border border-beige-deep bg-white p-6 shadow-sm">
+                        <div className="mt-4 rounded-2xl border border-beige-deep bg-white p-4 shadow-sm sm:mt-5 sm:p-6">
                             <h2 className={`font-bold text-forest ${
                                 lang === 'ta' ? 'font-sans text-xl' : 'font-display text-2xl'
                             }`}>
                                 {t.aboutProperty}
                             </h2>
-                            <p className="mt-3 text-sm leading-relaxed text-forest/80 sm:text-base">
-                                {display.description}
+                            <p className="mt-3 rounded-2xl border border-[#8c1d2b]/20 bg-[#fae8ea]/70 px-4 py-3 text-sm font-semibold leading-relaxed text-[#241416]">
+                                {trDynamicSummary(property, lang)}
                             </p>
+                            {display.description && display.description !== trDynamicSummary(property, lang) && (
+                                <p className="mt-3 text-sm leading-relaxed text-forest/80 sm:text-base">
+                                    {display.description}
+                                </p>
+                            )}
 
                             <div className="mt-6 grid gap-3 sm:grid-cols-2">
                                 {highlights.map((item) => (
@@ -2081,7 +2258,7 @@ function PropertyDetailView({
                     </div>
 
                     {/* Right Sticky Compact Action Form (Hero Forest & Olive Greens) */}
-                    <aside className="w-full max-w-sm lg:sticky lg:top-20 lg:ml-auto">
+                    <aside className="min-w-0 w-full lg:sticky lg:top-20 lg:ml-auto lg:max-w-sm">
                         <div className="overflow-hidden rounded-2xl border border-beige-deep bg-white shadow-lg">
                             {/* Hero Forest-Olive Price Header */}
                             <div className="bg-gradient-to-br from-forest to-olive p-4 text-cream">
@@ -2280,6 +2457,110 @@ function PropertyDetailView({
             </main>
 
             <Footer lang={lang} onNavigate={onNavigate} onOpenAdmin={onOpenAdmin} />
+
+            {lightboxOpen &&
+                typeof document !== 'undefined' &&
+                createPortal(
+                    <div
+                        onClick={() => setLightboxOpen(false)}
+                        className="fixed inset-0 z-[70] flex flex-col justify-between bg-black/95 text-white backdrop-blur-md"
+                    >
+                        {/* Top Lightbox Bar */}
+                        <div
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6"
+                        >
+                            <div className="min-w-0">
+                                <p className="truncate text-xs font-bold text-[#fecaca] sm:text-sm">
+                                    {property.listing_code || `AE-${property.id}`} · {display.title}
+                                </p>
+                                <p className="text-[11px] font-semibold tabular-nums text-white/65">
+                                    {(activePhoto % photos.length) + 1} / {photos.length}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => setLightboxOpen(false)}
+                                aria-label="Close full screen image"
+                                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#8c1d2b]"
+                            >
+                                <Icon path={icons.close} className="h-3.5 w-3.5" />
+                                Close
+                            </button>
+                        </div>
+
+                        {/* Center Full-Screen Photo */}
+                        <div
+                            onClick={(e) => e.stopPropagation()}
+                            onTouchStart={(e) => {
+                                touchXRef.current = e.touches[0]?.clientX ?? null;
+                            }}
+                            onTouchEnd={(e) => {
+                                if (touchXRef.current === null) return;
+                                const endX = e.changedTouches[0]?.clientX ?? touchXRef.current;
+                                const delta = touchXRef.current - endX;
+                                touchXRef.current = null;
+                                if (delta > 45 && photos.length > 1) {
+                                    setActivePhoto((i) => (i + 1) % photos.length);
+                                } else if (delta < -45 && photos.length > 1) {
+                                    setActivePhoto((i) => (i - 1 + photos.length) % photos.length);
+                                }
+                            }}
+                            className="relative flex flex-1 items-center justify-center overflow-hidden p-3 sm:p-6"
+                        >
+                            <img
+                                src={photos[activePhoto % photos.length]}
+                                alt={`${display.title} fullscreen ${activePhoto + 1}`}
+                                className="max-h-full max-w-full select-none object-contain"
+                            />
+
+                            {photos.length > 1 && (
+                                <>
+                                    <button
+                                        type="button"
+                                        aria-label="Previous photo"
+                                        onClick={() => setActivePhoto((i) => (i - 1 + photos.length) % photos.length)}
+                                        className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-[#8c1d2b] sm:left-6 sm:h-11 sm:w-11"
+                                    >
+                                        <Icon path={icons.arrowLeft} className="h-5 w-5" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label="Next photo"
+                                        onClick={() => setActivePhoto((i) => (i + 1) % photos.length)}
+                                        className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-[#8c1d2b] sm:right-6 sm:h-11 sm:w-11"
+                                    >
+                                        <Icon path={icons.arrow} className="h-5 w-5" />
+                                    </button>
+                                </>
+                            )}
+                        </div>
+
+                        {/* Bottom Thumbnail Strip */}
+                        {photos.length > 1 && (
+                            <div
+                                onClick={(e) => e.stopPropagation()}
+                                className="flex justify-center gap-2 overflow-x-auto border-t border-white/10 px-4 py-3"
+                            >
+                                {photos.map((src, idx) => (
+                                    <button
+                                        key={`lb-${src}-${idx}`}
+                                        type="button"
+                                        onClick={() => setActivePhoto(idx)}
+                                        className={`h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition ${
+                                            idx === activePhoto % photos.length
+                                                ? 'border-[#b91c1c] opacity-100'
+                                                : 'border-transparent opacity-55 hover:opacity-100'
+                                        }`}
+                                    >
+                                        <img src={src} alt="" className="h-full w-full object-cover" />
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>,
+                    document.body,
+                )}
         </div>
     );
 }
@@ -2302,27 +2583,27 @@ function SearchModal({ lang, open, onClose, projects, onSelect }) {
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-start justify-center bg-forest/55 px-4 pt-20 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-start justify-center bg-[#241416]/55 px-4 pt-20 backdrop-blur-sm"
             onClick={onClose}
         >
             <div
-                className="w-full max-w-xl overflow-hidden rounded-[28px] border border-beige-deep bg-cream p-5 shadow-2xl"
+                className="w-full max-w-xl overflow-hidden rounded-[28px] border border-[#e4d8ca] bg-[#faf7f2] p-5 text-[#241416] shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex items-center gap-3 rounded-2xl border border-beige-deep bg-cream-soft px-4 py-3">
-                    <Icon path={icons.search} className="h-4 w-4 text-olive" />
+                <div className="flex items-center gap-3 rounded-2xl border border-[#e4d8ca] bg-white px-4 py-3 focus-within:border-[#8c1d2b]">
+                    <Icon path={icons.search} className="h-4 w-4 text-[#8c1d2b]" />
                     <input
                         ref={inputRef}
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={t.searchModalPlaceholder}
-                        className="w-full bg-transparent text-sm text-forest outline-none placeholder:text-forest/40"
+                        className="w-full bg-transparent text-sm text-[#241416] outline-none placeholder:text-[#241416]/45"
                     />
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label="Close search"
-                        className="grid h-7 w-7 place-items-center rounded-full text-forest/60 hover:bg-beige hover:text-forest"
+                        className="grid h-7 w-7 place-items-center rounded-full text-[#241416]/60 hover:bg-[#fae8ea] hover:text-[#8c1d2b]"
                     >
                         <Icon path={icons.close} className="h-4 w-4" />
                     </button>
@@ -2330,7 +2611,7 @@ function SearchModal({ lang, open, onClose, projects, onSelect }) {
 
                 <div className="mt-4 max-h-80 space-y-2 overflow-y-auto">
                     {matches.length === 0 ? (
-                        <p className="py-6 text-center text-sm text-forest/60">
+                        <p className="py-6 text-center text-sm text-[#241416]/60">
                             {t.noSearchMatches} &ldquo;{query}&rdquo;.
                         </p>
                     ) : (
@@ -2344,7 +2625,7 @@ function SearchModal({ lang, open, onClose, projects, onSelect }) {
                                         onClose();
                                         onSelect(p);
                                     }}
-                                    className="flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition hover:bg-beige/70"
+                                    className="flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition hover:bg-white"
                                 >
                                     <img
                                         src={p.image}
@@ -2352,15 +2633,15 @@ function SearchModal({ lang, open, onClose, projects, onSelect }) {
                                         className="h-14 w-16 shrink-0 rounded-xl object-cover"
                                     />
                                     <div className="min-w-0 flex-1">
-                                        <div className="font-display text-lg font-bold text-forest">
+                                        <div className="font-sans text-sm font-bold text-[#241416] sm:text-base">
                                             {p.listing_code ? `${p.listing_code} · ` : ''}
                                             {display.title}
                                         </div>
-                                        <div className="truncate text-xs text-forest/60">
+                                        <div className="truncate text-xs text-[#241416]/65">
                                             {display.location} · {trType(p.type, lang)} · {trStatus(p.status, lang)}
                                         </div>
                                     </div>
-                                    <span className="rounded-full bg-sage-mist px-3 py-1 font-sans text-xs font-bold tabular-nums text-forest">
+                                    <span className="rounded-full bg-[#fae8ea] px-3 py-1 font-sans text-xs font-extrabold tabular-nums text-[#8c1d2b]">
                                         {trPrice(p.price, lang)}
                                     </span>
                                 </button>
@@ -2421,9 +2702,10 @@ function ShowreelModal({
     };
 
     const photos = useMemo(() => getPropertyPhotos(current), [current]);
+    const videoEmbed = parseVideoEmbed(current.video_url);
 
     useEffect(() => {
-        if (!open || !playing || list.length === 0) return undefined;
+        if (!open || !playing || videoEmbed || list.length === 0) return undefined;
         const timer = setInterval(() => {
             setPhotoIdx((p) => {
                 if (p + 1 < photos.length) return p + 1;
@@ -2432,7 +2714,7 @@ function ShowreelModal({
             });
         }, 3800);
         return () => clearInterval(timer);
-    }, [open, playing, photos.length, list.length]);
+    }, [open, playing, videoEmbed, photos.length, list.length]);
 
     useEffect(() => {
         if (!open) return undefined;
@@ -2502,7 +2784,7 @@ function ShowreelModal({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c130f]/95 backdrop-blur-md sm:gap-5 sm:p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#180b0d]/95 backdrop-blur-md sm:gap-5 sm:p-4"
             onClick={onClose}
         >
             {/* Vertical 9:16 Reels Viewport */}
@@ -2512,31 +2794,54 @@ function ShowreelModal({
                 onTouchEnd={handleTouchEnd}
                 className="relative h-full w-full overflow-hidden bg-forest text-cream shadow-2xl sm:h-[90vh] sm:max-h-[820px] sm:w-[410px] sm:rounded-[30px] sm:border sm:border-sage/30"
             >
-                {/* Original Aspect-Ratio Reel Media (No Cropping for Landscape or Portrait) */}
+                {/* Original Aspect-Ratio Reel Media or Live Embedded Tour Video */}
                 <div
-                    onClick={handleStageClick}
-                    className="relative flex h-full w-full cursor-pointer select-none items-center justify-center overflow-hidden bg-[#101813]"
+                    onClick={videoEmbed ? undefined : handleStageClick}
+                    className={`relative flex h-full w-full select-none items-center justify-center overflow-hidden bg-[#14090b] ${
+                        videoEmbed ? '' : 'cursor-pointer'
+                    }`}
                 >
-                    <img
-                        src={activeSrc}
-                        alt=""
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
-                    />
-                    <img
-                        key={activeSrc}
-                        src={activeSrc}
-                        alt={current.title}
-                        className="relative z-[1] max-h-full max-w-full object-contain"
-                    />
-                    <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-forest/75 via-transparent to-forest/90" />
+                    {videoEmbed?.kind === 'youtube' ? (
+                        <iframe
+                            src={videoEmbed.embedUrl}
+                            title={`${current.title} video tour`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="relative z-[1] h-full w-full border-0"
+                        />
+                    ) : videoEmbed?.kind === 'video' ? (
+                        <video
+                            src={videoEmbed.src}
+                            controls
+                            autoPlay
+                            loop
+                            playsInline
+                            className="relative z-[1] max-h-full max-w-full object-contain"
+                        />
+                    ) : (
+                        <>
+                            <img
+                                src={activeSrc}
+                                alt=""
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+                            />
+                            <img
+                                key={activeSrc}
+                                src={activeSrc}
+                                alt={current.title}
+                                className="relative z-[1] max-h-full max-w-full object-contain"
+                            />
+                            <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-forest/75 via-transparent to-forest/90" />
 
-                    {!playing && (
-                        <div className="pointer-events-none absolute inset-0 z-[3] grid place-items-center">
-                            <span className="grid h-16 w-16 place-items-center rounded-full bg-forest/75 text-cream backdrop-blur-md">
-                                <Icon path={icons.play} className="ml-1 h-7 w-7" fill="currentColor" />
-                            </span>
-                        </div>
+                            {!playing && (
+                                <div className="pointer-events-none absolute inset-0 z-[3] grid place-items-center">
+                                    <span className="grid h-16 w-16 place-items-center rounded-full bg-forest/75 text-cream backdrop-blur-md">
+                                        <Icon path={icons.play} className="ml-1 h-7 w-7" fill="currentColor" />
+                                    </span>
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
 
@@ -2570,13 +2875,15 @@ function ShowreelModal({
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                            <button
-                                type="button"
-                                onClick={() => setPlaying((v) => !v)}
-                                className="rounded-full bg-forest/75 px-3 py-1.5 text-[10px] font-bold text-cream backdrop-blur hover:bg-forest"
-                            >
-                                {playing ? t.pause : t.play}
-                            </button>
+                            {!videoEmbed && (
+                                <button
+                                    type="button"
+                                    onClick={() => setPlaying((v) => !v)}
+                                    className="rounded-full bg-forest/75 px-3 py-1.5 text-[10px] font-bold text-cream backdrop-blur hover:bg-forest"
+                                >
+                                    {playing ? t.pause : t.play}
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 onClick={onClose}
@@ -2737,6 +3044,14 @@ function ShowreelModal({
     );
 }
 
+function WhatsAppLogo({ className = 'h-6 w-6' }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+            <path d="M12.04 2a9.9 9.9 0 0 0-8.58 14.84L2.2 21.8l5.1-1.23A9.9 9.9 0 1 0 12.04 2Zm0 18.08a8.18 8.18 0 0 1-4.18-1.15l-.3-.18-3.03.73.75-2.95-.2-.31a8.18 8.18 0 1 1 7.01 3.86Zm4.49-6.13c-.25-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.66-1.17.2-.57.2-1.07.14-1.17-.06-.1-.23-.16-.47-.29Z" />
+        </svg>
+    );
+}
+
 function FloatingContactPopup({ lang, open, onToggle, onClose, onGoToForm, hidden }) {
     if (hidden) return null;
     const t = copy[lang];
@@ -2751,25 +3066,25 @@ function FloatingContactPopup({ lang, open, onToggle, onClose, onGoToForm, hidde
             {open && (
                 <div
                     onClick={onClose}
-                    className="fixed inset-0 z-50 bg-forest/40 backdrop-blur-[2px]"
+                    className="fixed inset-0 z-50 bg-[#241416]/45 backdrop-blur-[2px]"
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
-                        className="fixed bottom-20 right-4 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-[1.5rem] border border-sage/35 bg-cream p-5 text-forest shadow-2xl sm:bottom-24 sm:right-6 sm:p-6"
+                        className="fixed bottom-22 right-4 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-[1.5rem] border border-[#e4d8ca] bg-[#faf7f2] p-5 text-[#241416] shadow-2xl sm:bottom-24 sm:right-6 sm:p-6"
                     >
                         <div className="flex items-start justify-between gap-3">
                             <div>
-                                <span className="inline-block rounded-full border border-sage/40 bg-sage-mist px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-forest">
+                                <span className="inline-block rounded-full border border-[#8c1d2b]/25 bg-[#fae8ea] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8c1d2b]">
                                     {t.contactPopupKicker}
                                 </span>
                                 <h3
-                                    className={`mt-2 font-serif text-forest ${
-                                        lang === 'ta' ? 'text-lg leading-snug' : 'text-xl leading-tight'
+                                    className={`mt-2 text-[#241416] ${
+                                        lang === 'ta' ? 'text-lg font-bold leading-snug' : 'font-cond text-2xl font-bold uppercase leading-tight'
                                     }`}
                                 >
                                     {t.contactPopupTitle}
                                 </h3>
-                                <p className={`mt-1 text-olive ${lang === 'ta' ? 'text-[11px] leading-relaxed' : 'text-xs'}`}>
+                                <p className={`mt-1 text-[#241416]/70 ${lang === 'ta' ? 'text-[11px] leading-relaxed' : 'text-xs'}`}>
                                     {t.contactPopupSub}
                                 </p>
                             </div>
@@ -2777,69 +3092,45 @@ function FloatingContactPopup({ lang, open, onToggle, onClose, onGoToForm, hidde
                                 type="button"
                                 onClick={onClose}
                                 aria-label="Close"
-                                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-beige-deep bg-white text-forest transition hover:bg-beige"
+                                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#e4d8ca] bg-white text-[#241416] transition hover:border-[#8c1d2b] hover:text-[#8c1d2b]"
                             >
                                 <Icon path={icons.close} className="h-3.5 w-3.5" />
                             </button>
                         </div>
 
-                        <div className="mt-4 grid grid-cols-2 gap-2.5">
+                        <div className="mt-4">
                             <a
-                                href="tel:+919000000000"
-                                onClick={onClose}
-                                className="group flex flex-col justify-between rounded-2xl border border-forest bg-forest p-3.5 text-cream shadow-md transition hover:-translate-y-0.5 hover:bg-forest-soft"
-                            >
-                                <div className="flex items-center justify-between">
-                                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-sage/25 text-sage-mist">
-                                        <Icon path={icons.phone} className="h-4 w-4" />
-                                    </span>
-                                    <span className="grid h-6 w-6 place-items-center rounded-full bg-cream/15 text-cream transition group-hover:translate-x-0.5">
-                                        <Icon path={icons.arrow} className="h-3 w-3" />
-                                    </span>
-                                </div>
-                                <div className="mt-3">
-                                    <div className={`font-bold text-cream ${lang === 'ta' ? 'text-xs' : 'text-sm'}`}>
-                                        {t.callOptionTitle}
-                                    </div>
-                                    <div className="mt-0.5 font-sans text-[11px] font-semibold tabular-nums text-sage-mist">
-                                        +91 90000 00000
-                                    </div>
-                                    <div className="mt-0.5 text-[10px] text-cream/75">{t.callOptionSub}</div>
-                                </div>
-                            </a>
-
-                            <a
-                                href={`https://wa.me/919000000000?text=${waText}`}
+                                href={`https://wa.me/${BROKER_WA}?text=${waText}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 onClick={onClose}
-                                className="group flex flex-col justify-between rounded-2xl border border-olive/35 bg-olive p-3.5 text-cream shadow-md transition hover:-translate-y-0.5 hover:bg-forest"
+                                className="group flex items-center justify-between gap-3 rounded-2xl border border-[#8c1d2b] bg-[#8c1d2b] p-4 text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#b91c1c]"
                             >
-                                <div className="flex items-center justify-between">
-                                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-cream/15 text-cream">
-                                        <Icon path={icons.chat} className="h-4 w-4" />
+                                <div className="flex items-center gap-3">
+                                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#25D366] text-white shadow-sm">
+                                        <WhatsAppLogo className="h-6 w-6" />
                                     </span>
-                                    <span className="grid h-6 w-6 place-items-center rounded-full bg-cream/15 text-cream transition group-hover:translate-x-0.5">
-                                        <Icon path={icons.arrow} className="h-3 w-3" />
-                                    </span>
-                                </div>
-                                <div className="mt-3">
-                                    <div className={`font-bold text-cream ${lang === 'ta' ? 'text-xs' : 'text-sm'}`}>
-                                        {t.waOptionTitle}
+                                    <div>
+                                        <div className={`font-extrabold text-white ${lang === 'ta' ? 'text-xs' : 'text-sm'}`}>
+                                            {t.waOptionTitle}
+                                        </div>
+                                        <div className="mt-0.5 font-sans text-xs font-bold tabular-nums text-[#fecaca]">
+                                            {BROKER_PHONE}
+                                        </div>
+                                        <div className="mt-0.5 text-[11px] text-white/85">{t.waOptionSub}</div>
                                     </div>
-                                    <div className="mt-0.5 font-sans text-[11px] font-semibold tabular-nums text-sage-mist">
-                                        +91 90000 00000
-                                    </div>
-                                    <div className="mt-0.5 text-[10px] text-cream/80">{t.waOptionSub}</div>
                                 </div>
+                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[#8c1d2b] transition group-hover:translate-x-0.5">
+                                    <Icon path={icons.arrow} className="h-3.5 w-3.5" />
+                                </span>
                             </a>
                         </div>
 
-                        <div className="mt-4 border-t border-beige-deep pt-3 text-center">
+                        <div className="mt-4 border-t border-[#e4d8ca] pt-3 text-center">
                             <button
                                 type="button"
                                 onClick={onGoToForm}
-                                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-olive underline-offset-4 transition hover:text-forest hover:underline"
+                                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#8c1d2b] underline-offset-4 transition hover:underline"
                             >
                                 {t.orFillForm} ↓
                             </button>
@@ -2852,17 +3143,11 @@ function FloatingContactPopup({ lang, open, onToggle, onClose, onGoToForm, hidde
                 type="button"
                 onClick={onToggle}
                 aria-label={t.floatingContactBtn}
-                className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2.5 rounded-full border border-sage/40 bg-forest py-2 pl-2.5 pr-4 text-cream shadow-2xl transition hover:-translate-y-0.5 hover:bg-forest-soft active:scale-95 sm:bottom-6 sm:right-6"
+                className={`fixed bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full border-2 border-white shadow-2xl transition hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6 ${
+                    open ? 'bg-[#8c1d2b] text-white' : 'bg-[#25D366] text-white'
+                }`}
             >
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-sage text-forest shadow-inner">
-                    <Icon path={open ? icons.close : icons.phone} className="h-4 w-4" />
-                </span>
-                <span className="text-left leading-tight">
-                    <span className={`block font-bold text-cream ${lang === 'ta' ? 'text-[11px]' : 'text-xs'}`}>
-                        {t.floatingContactBtn}
-                    </span>
-                    <span className="block text-[10px] text-sage-mist">{t.contactPopupKicker}</span>
-                </span>
+                {open ? <Icon path={icons.close} className="h-6 w-6" /> : <WhatsAppLogo className="h-7 w-7" />}
             </button>
         </>
     );
@@ -2892,6 +3177,8 @@ export default function App() {
     );
     const [savedIds, setSavedIds] = useState([]);
     const [mapLocality, setMapLocality] = useState('All');
+    const [heroQuery, setHeroQuery] = useState('');
+    const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const [showreelOpen, setShowreelOpen] = useState(false);
     const [contactModalOpen, setContactModalOpen] = useState(false);
@@ -2975,7 +3262,7 @@ export default function App() {
     useEffect(() => {
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) {
-            meta.setAttribute('content', '#1e2b22');
+            meta.setAttribute('content', '#8c1d2b');
         }
     }, [selectedProperty, propertiesScreen, adminMode]);
 
@@ -3062,6 +3349,22 @@ export default function App() {
         }, 60);
     }
 
+    function handleHeroSearch(queryValue) {
+        setHeroQuery(queryValue || '');
+        setSelectedProperty(null);
+        setTimeout(() => {
+            document.getElementById('properties')?.scrollIntoView({ behavior: 'smooth' });
+        }, 40);
+    }
+
+    function handleHeroOpenFilters() {
+        setMobileFiltersOpen(true);
+        setSelectedProperty(null);
+        setTimeout(() => {
+            document.getElementById('properties')?.scrollIntoView({ behavior: 'smooth' });
+        }, 40);
+    }
+
     function handleOpenTour(property) {
         setTourProperty(property || null);
         setShowreelOpen(true);
@@ -3106,8 +3409,9 @@ export default function App() {
                     onOpenAdmin={handleOpenAdmin}
                 />
             ) : propertiesScreen ? (
-                <div className="min-h-screen w-full bg-white text-forest">
-                    <div className="border-b border-beige-deep bg-cream/65">
+                <div className="min-h-screen w-full overflow-x-hidden bg-[#faf7f2] text-[#241416]">
+                    <DemoNoticeBanner lang={lang} />
+                    <div className="border-b border-[#e4d8ca] bg-[#faf7f2]">
                         <Header
                             lang={lang}
                             setLang={setLang}
@@ -3127,6 +3431,7 @@ export default function App() {
                         onInspect={handleInspect}
                         onOpenTour={handleOpenTour}
                         initialLocality={mapLocality}
+                        initialQuery={heroQuery}
                     />
                     <Footer lang={lang} onNavigate={handleNavigate} onOpenAdmin={handleOpenAdmin} />
                 </div>
@@ -3135,12 +3440,12 @@ export default function App() {
                     <Hero
                         lang={lang}
                         setLang={setLang}
-                        projects={projects}
-                        onInspect={handleInspect}
                         activeNav={activeNav}
                         onNavigate={handleNavigate}
                         onOpenSearch={() => setSearchOpen(true)}
                         onOpenShowreel={() => handleOpenTour(null)}
+                        onHeroSearch={handleHeroSearch}
+                        onHeroOpenFilters={handleHeroOpenFilters}
                     />
                     <Properties
                         lang={lang}
@@ -3151,6 +3456,9 @@ export default function App() {
                         onToggleSave={handleToggleSave}
                         onInspect={handleInspect}
                         onOpenTour={handleOpenTour}
+                        initialQuery={heroQuery}
+                        mobileFiltersOpen={mobileFiltersOpen}
+                        setMobileFiltersOpen={setMobileFiltersOpen}
                     />
                     <ErodeMapSection
                         lang={lang}

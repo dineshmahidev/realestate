@@ -6,19 +6,27 @@
 @source '../**/*.jsx';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-sans: 'Outfit', 'Noto Sans Tamil', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', 'Noto Sans Tamil', 'Outfit', sans-serif;
+    --font-cond: 'Barlow Condensed', 'Noto Sans Tamil', 'Outfit', sans-serif;
 
-    /* Cream & Beige-Green Architectural Palette */
-    --color-cream: #f7f4ec;
-    --color-cream-soft: #fbf9f4;
-    --color-beige: #eae3d2;
-    --color-beige-deep: #dcd3be;
-    --color-sage-mist: #dfe6d5;
-    --color-sage: #7a8f6f;
-    --color-olive: #4b6047;
-    --color-forest: #1e2b22;
-    --color-forest-soft: #2a3a2f;
+    /* Cream, White & Architectural Red Palette */
+    --color-cream: #faf7f2;
+    --color-cream-soft: #ffffff;
+    --color-beige: #f1eae0;
+    --color-beige-deep: #e4d8ca;
+    --color-rose-tint: #fae8ea;
+    --color-crimson: #8c1d2b;
+    --color-crimson-bright: #b91c1c;
+    --color-crimson-deep: #5e1019;
+    --color-ink: #241416;
+
+    /* Semantic Aliases for Detail & Modal Views */
+    --color-sage-mist: #fae8ea;
+    --color-sage: #b91c1c;
+    --color-olive: #8c1d2b;
+    --color-forest: #241416;
+    --color-forest-soft: #3a1a1f;
 }
 
 html {
@@ -27,21 +35,7 @@ html {
 
 body {
     font-family: var(--font-sans);
+    font-weight: 500;
     background-color: var(--color-cream);
-    color: var(--color-forest);
-}
-
-.home-pattern-bar {
-    height: 22px;
-    background-color: #eae3d2;
-    border-bottom: 1px solid #dcd3be;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22' viewBox='0 0 56 22'%3E%3Crect width='56' height='22' fill='%23eae3d2'/%3E%3Cpath d='M6 19V11L15 4l9 7v8H6z' fill='%231e2b22'/%3E%3Crect x='13' y='13' width='4' height='6' rx='1' fill='%23f7f4ec'/%3E%3Cpath d='M33 19v-6a5 5 0 0 1 10 0v6H33z' fill='%237a8f6f'/%3E%3Ccircle cx='38' cy='6' r='2' fill='%234b6047'/%3E%3C/svg%3E");
-    background-repeat: repeat-x;
-    background-position: center;
-}
-
-.green-white-brick-bg {
-    background-color: #cfe5d6;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Crect width='96' height='48' fill='%23cfe5d6'/%3E%3Crect x='1.5' y='1.5' width='45' height='21' rx='2' fill='%23ffffff'/%3E%3Crect x='49.5' y='1.5' width='45' height='21' rx='2' fill='%23e8f5ec'/%3E%3Crect x='-22.5' y='25.5' width='45' height='21' rx='2' fill='%23eef8f1'/%3E%3Crect x='25.5' y='25.5' width='45' height='21' rx='2' fill='%23ffffff'/%3E%3Crect x='73.5' y='25.5' width='45' height='21' rx='2' fill='%23eef8f1'/%3E%3C/svg%3E");
-    background-repeat: repeat;
+    color: var(--color-ink);
 }

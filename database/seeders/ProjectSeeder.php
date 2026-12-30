@@ -33,7 +33,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'An architectural glass-and-limestone villa perched along Thindal Ridge with cross-ventilated courtyards, Vaastu-compliant East entry, and private lawn.',
                 'featured' => true,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00001',
             ],
             [
@@ -58,7 +58,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'Sunlit top-floor residence overlooking central Erode with a planted terrace deck, teak joinery, and solar backup.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00002',
             ],
             [
@@ -83,7 +83,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'Gated avenue villa plots with 40-ft blacktop roads, underground cabling, and sweet groundwater just minutes from the Cauvery riverfront.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00003',
             ],
             [
@@ -108,7 +108,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'A calm family home framed by mature native trees, covered two-car porch, and borewell plus corporation water near top schools.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00004',
             ],
             [
@@ -133,7 +133,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'Low-density 2 & 3 BHK residences with deep shaded balconies, landscaped central court, and quick NH-544 highway access.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00005',
             ],
             [
@@ -158,7 +158,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'Semi-furnished modern home with modular kitchen, inverter readiness, and quiet residential street access for families.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00006',
             ],
             [
@@ -183,7 +183,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'Well-maintained 2 BHK ground-plus-terrace home available on 3-year Othi / lease near Perundurai Medical College & SIPCOT.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00007',
             ],
             [
@@ -208,7 +208,7 @@ class ProjectSeeder extends Seeder
                 ],
                 'description' => 'One-acre fertile farmland with drip-irrigated coconut palms, fenced perimeter, free agri EB service, and a weekend stone cottage.',
                 'featured' => false,
-                'posted_by' => 'Direct Contact',
+                'posted_by' => 'Trusted Broker',
                 'contact_phone' => '+91 90000 00008',
             ],
         ];

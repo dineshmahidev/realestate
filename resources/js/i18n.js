@@ -3,24 +3,36 @@ export const copy = {
         brandSub: 'Direct Land & Property Desk',
         topGreeting: 'வணக்கம்!',
         topSubtitle: 'Direct Erode Land & Property Advisory',
-        topVerified: 'Verified Direct Contacts',
+        topVerified: 'Verified by Trusted Broker',
         nav: [
             { label: 'Home', href: '#home' },
             { label: 'Listed Properties', href: '#properties' },
             { label: 'About', href: '#about' },
             { label: 'Contact', href: '#contact' },
         ],
-        ctaBtn: 'Book a Visit',
-        kicker: ['Direct Contacts', 'Verified Lands', 'Erode'],
-        heroTitleTop: 'Spaces',
-        heroTitleBottom: 'That',
-        heroTitleAccent: 'Inspire',
+        ctaBtn: 'Get Started',
+        kicker: ['Trusted Broker', 'Verified Lands', 'Erode'],
+        heroTitleTop: 'RAISING STANDARDS,',
+        heroTitleBottom: 'ONE PROPERTY',
+        heroTitleAccent: 'AT A TIME',
+        heroSearchPlaceholder: 'Search Thindal, DTCP plot, AE-101...',
+        recentSearchLabel: 'Recent Search',
+        recentChips: [
+            { label: 'DTCP Plots', q: 'DTCP' },
+            { label: 'Thindal Homes', q: 'Thindal' },
+            { label: 'Farmland', q: 'Farmland' },
+            { label: 'Othi / Lease', q: 'Othi' },
+        ],
+        discoverTitle: 'DISCOVER THE MOST RECENT PROPERTIES',
+        discoverSub:
+            'Explore verified Erode homes, villas, DTCP plots & farmlands directly from our trusted contact network.',
+        propertiesCtaBtn: 'Properties',
         heroDesc:
             'Handpicked lands, houses, plots, and farm properties directly from my trusted Erode network — personally verified for clear papers and honest value.',
         exploreBtn: 'View Listed Properties',
         showreelBtn: 'Watch Showreel',
-        rightTags: ['Direct Owner', 'Verified Papers', 'Site Visits', 'Vaastu Ready'],
-        statLabels: ['Currently Listed', 'Direct Contact', 'Patta & DTCP'],
+        rightTags: ['Trusted Broker', 'Verified Papers', 'Site Visits', 'Vaastu Ready'],
+        statLabels: ['Currently Listed', 'Trusted Broker', 'Patta & DTCP'],
         statClearValue: 'Clear',
         consultTitleTop: 'Direct Site Visit',
         consultTitleBottom: '& Paper Check',
@@ -43,7 +55,7 @@ export const copy = {
         popularFarm: 'Coconut farm with well',
         popularOthi: 'Othi / Lease homes',
         showAll: 'Show all listed',
-        trustBanner: 'Every listing is verified from direct contact',
+        trustBanner: 'Every listing is verified by our trusted broker desk',
         loadingText: 'Loading listed properties...',
         emptyText: 'No listed properties match these filters right now.',
         prevBtn: 'Previous',
@@ -53,20 +65,56 @@ export const copy = {
         bhkUnit: 'BHK',
         sqftUnit: 'sq ft',
         sfShort: 'sf',
-        aboutKicker: 'Personal Advisory',
-        aboutTitle: 'Direct owner contacts,',
+        aboutKicker: 'Trusted Advisory',
+        aboutTitle: 'Trusted broker network,',
         aboutAccent: 'zero guesswork.',
         aboutBody:
-            'Unlike crowded public classifieds, we only list lands, houses, plots, and Othi homes that are personally known in our network — so every listing you see here is genuine, current, and ready for a site visit.',
-        aboutBadgeNum: '1-on-1',
-        aboutBadgeLabel: 'Direct owner connect',
+            'Unlike crowded public classifieds, our trusted broker desk only lists lands, houses, plots, and Othi homes that are personally verified — so every listing you see here is genuine, current, and ready for a site visit.',
+        aboutBadgeNum: '100%',
+        aboutBadgeLabel: 'Trusted broker advisory',
         aboutPoints: [
-            'Every listed property comes directly from our verified personal contacts',
+            'Every listed property is personally verified by our trusted broker network',
             'Patta, Chitta, 30-year EC, and DTCP/RERA records checked before listing',
-            'Direct site visit and transparent price discussion with the owner',
+            'Guided site visit and transparent price negotiation with the owner',
             'Coverage across Thindal, Perundurai, Bhavani, Chithode, and Kodumudi',
         ],
         aboutCta: 'Call or Message Directly',
+        brokerName: 'R. Karthikeyan',
+        brokerRole: 'Licensed Real Estate Broker · Erode',
+        brokerExpNum: '12+ Years',
+        brokerExpLabel: 'Field Experience',
+        brokerDealsNum: '350+',
+        brokerDealsLabel: 'Verified Deals Closed',
+        serviceCitiesLabel: 'Cities & Towns We Serve',
+        serviceCities: [
+            'Erode City',
+            'Thindal',
+            'Perundurai',
+            'Bhavani',
+            'Chithode',
+            'Moolapalayam',
+            'Gobichettipalayam',
+            'Kodumudi',
+        ],
+        testimonialsKicker: 'Client Voices',
+        testimonialsTitle: 'Trusted by Erode families & investors',
+        testimonials: [
+            {
+                name: 'Senthil Kumar',
+                deal: 'DTCP Plot · Thindal',
+                quote: 'Every Patta, FMB sketch, and 30-year EC record was shown transparently before token advance. Smooth registration without any hidden fees.',
+            },
+            {
+                name: 'Priya & Anand',
+                deal: '3 BHK House · Perundurai',
+                quote: 'We searched for 4 months with no luck. Karthikeyan arranged two shortlisted site visits in one weekend and helped negotiate a fair price.',
+            },
+            {
+                name: 'Muthusamy G.',
+                deal: 'Coconut Farmland · Kodumudi',
+                quote: 'Honest local guidance from soil & borewell verification up to sub-registrar office paperwork. Truly reliable broker for Erode properties.',
+            },
+        ],
         contactKicker: 'Direct Line',
         contactTitle: "Let's discuss",
         contactAccent: 'your requirement.',
@@ -85,7 +133,7 @@ export const copy = {
         messagePlaceholder: 'Mention the listing code (e.g., AE-101) or your land/home requirement...',
         sendEnquiry: 'Send Enquiry',
         sending: 'Sending...',
-        footerTagline: 'Curated Direct-Contact Properties.',
+        footerTagline: 'Trusted Broker Curated Properties.',
         adminBtn: 'Admin',
         backBtn: 'Back',
         saveBtn: 'Save',
@@ -124,7 +172,7 @@ export const copy = {
         copyLinkBtn: 'Copy link',
         copiedBtn: 'Copied!',
         disclaimerText:
-            'Details are verified in our direct contact network. Papers can be checked during site visit.',
+            'Details are verified by our trusted broker desk. Papers can be checked during site visit.',
         similarTitle: 'Similar properties nearby',
         searchModalPlaceholder: 'Search Thindal, Perundurai, AE-101, Othi, DTCP...',
         noSearchMatches: 'No properties match',
@@ -144,38 +192,60 @@ export const copy = {
         listedSuffix: 'Listed',
         viewAreaProperties: 'View properties in',
         allAreas: 'All Listed Areas',
-        contactPopupKicker: 'Direct Contact',
-        contactPopupTitle: 'Connect with us directly',
-        contactPopupSub: 'Choose how you want to reach out for Erode plots, houses, and site visits.',
+        contactPopupKicker: 'WhatsApp Desk',
+        contactPopupTitle: 'Chat on WhatsApp',
+        contactPopupSub: 'Message directly on WhatsApp for Erode plots, houses & site visits.',
         callOptionTitle: 'Call Direct',
         callOptionSub: 'Speak directly on phone',
-        waOptionTitle: 'WhatsApp',
-        waOptionSub: 'Chat, photos & map pin',
+        waOptionTitle: 'Start WhatsApp Chat',
+        waOptionSub: 'Instant replies, photos & map pin',
         orFillForm: 'Or send an enquiry form',
-        floatingContactBtn: 'Call / WhatsApp',
+        floatingContactBtn: 'WhatsApp',
+        centUnit: 'cents',
+        acreUnit: 'acres',
+        perCentSuffix: '/ cent',
+        dealAvailable: 'Available',
+        dealAdvance: 'Advance Paid',
+        dealSold: 'Sold Out',
+        directionsBtn: 'Open in Google Maps',
+        demoNotice: 'Demo Listing — Sample properties only (not real listings)',
+        fullScreenLabel: 'Full Screen',
+        filterBtn: 'Filter',
     },
     ta: {
         brandSub: 'நேரடி நிலம் & வீடு ஆலோசனை',
         topGreeting: 'வணக்கம்!',
         topSubtitle: 'ஈரோடு நேரடி நிலம் & வீடு ஆலோசனை',
-        topVerified: 'சரிபார்க்கப்பட்ட நேரடித் தொடர்புகள்',
+        topVerified: 'நம்பகமான புரோக்கர் சரிபார்ப்பு',
         nav: [
             { label: 'முகப்பு', href: '#home' },
             { label: 'பட்டியலிடப்பட்டவை', href: '#properties' },
             { label: 'எங்களை பற்றி', href: '#about' },
             { label: 'தொடர்பு', href: '#contact' },
         ],
-        ctaBtn: 'நேரில் பார்க்க',
-        kicker: ['நேரடித் தொடர்பு', 'சரிபார்க்கப்பட்ட நிலம்', 'ஈரோடு'],
-        heroTitleTop: 'மனதைக்',
-        heroTitleBottom: 'கவர்ந்திடும்',
-        heroTitleAccent: 'இல்லங்கள்',
+        ctaBtn: 'தொடர்பு கொள்ள',
+        kicker: ['நம்பகமான புரோக்கர்', 'சரிபார்க்கப்பட்ட நிலம்', 'ஈரோடு'],
+        heroTitleTop: 'தரமான நிலம் & வீடு,',
+        heroTitleBottom: 'நம்பிக்கையான',
+        heroTitleAccent: 'நேரடித் தேர்வு',
+        heroSearchPlaceholder: 'திண்டல், DTCP மனை, AE-101 தேடு...',
+        recentSearchLabel: 'விரைவுத் தேடல்',
+        recentChips: [
+            { label: 'DTCP மனை', q: 'DTCP' },
+            { label: 'திண்டல் வீடு', q: 'Thindal' },
+            { label: 'விவசாய நிலம்', q: 'Farmland' },
+            { label: 'ஒத்தி வீடு', q: 'Othi' },
+        ],
+        discoverTitle: 'சமீபத்தில் பட்டியலிடப்பட்ட சொத்துக்கள்',
+        discoverSub:
+            'எங்கள் நம்பகமான புரோக்கர் மூலம் சரிபார்க்கப்பட்ட ஈரோடு வீடுகள், DTCP மனைகள் & விவசாய நிலங்களைப் பாருங்கள்.',
+        propertiesCtaBtn: 'சொத்துக்கள்',
         heroDesc:
-            'எங்கள் நம்பகமான ஈரோடு நேரடித் தொடர்புகளில் உள்ள வீடுகள், DTCP மனைகள், ஒத்தி மற்றும் தோட்ட நிலங்கள் — தெளிவான ஆவணங்களுடன்.',
+            'எங்கள் நம்பகமான புரோக்கர் மூலம் ஈரோட்டில் சரிபார்க்கப்பட்ட பத்திரங்களுடன் வீடுகள், DTCP மனைகள், ஒத்தி மற்றும் தோட்ட நிலங்கள்.',
         exploreBtn: 'பட்டியலைப் பார்க்க',
         showreelBtn: 'வீடியோ தொகுப்பு',
-        rightTags: ['நேரடி உரிமையாளர்', 'தெளிவான ஆவணம்', 'நேரில் பார்வை', 'வாஸ்து அமைப்பு'],
-        statLabels: ['தற்போது பட்டியலில்', 'நேரடித் தொடர்பு', 'பட்டா & DTCP'],
+        rightTags: ['நம்பகமான புரோக்கர்', 'தெளிவான ஆவணம்', 'நேரில் பார்வை', 'வாஸ்து அமைப்பு'],
+        statLabels: ['தற்போது பட்டியலில்', 'நம்பகமான புரோக்கர்', 'பட்டா & DTCP'],
         statClearValue: '100%',
         consultTitleTop: 'நேரடி தளப் பார்வை',
         consultTitleBottom: '& ஆவண சரிபார்ப்பு',
@@ -198,7 +268,7 @@ export const copy = {
         popularFarm: 'தென்னந்தோப்பு / நிலம்',
         popularOthi: 'ஒத்தி / குத்தகை வீடுகள்',
         showAll: 'அனைத்தையும் காட்டு',
-        trustBanner: 'நேரடித் தொடர்பில் சரிபார்க்கப்பட்ட சொத்துக்கள்',
+        trustBanner: 'நம்பகமான புரோக்கர் மூலம் சரிபார்க்கப்பட்ட சொத்துக்கள்',
         loadingText: 'பட்டியலிடப்பட்ட சொத்துக்கள் ஏற்றப்படுகின்றன...',
         emptyText: 'இந்தத் தேடலுக்குப் பொருத்தமான சொத்துக்கள் தற்போது இல்லை.',
         prevBtn: 'முந்தைய',
@@ -208,21 +278,57 @@ export const copy = {
         bhkUnit: 'BHK',
         sqftUnit: 'ச.அடி',
         sfShort: 'ச.அடி',
-        aboutKicker: 'நேரடி வழிகாட்டுதல்',
-        aboutTitle: 'உரிமையாளர் நேரடித் தொடர்பு,',
+        aboutKicker: 'நம்பகமான வழிகாட்டுதல்',
+        aboutTitle: 'நம்பகமான புரோக்கர் சேவை,',
         aboutAccent: 'தெளிவான ஆவணங்கள்.',
         aboutBody:
-            'பொதுவான விளம்பர தளங்களைப் போலல்லாமல், எங்கள் நேரடித் தொடர்பில் சரிபார்க்கப்பட்ட நிலங்கள், வீடுகள், மனைகள் மற்றும் ஒத்தி இல்லங்களை மட்டுமே இங்கே வழங்குகிறோம்.',
-        aboutBadgeNum: 'நேரடி',
-        aboutBadgeLabel: 'உரிமையாளர் சந்திப்பு',
+            'பொதுவான விளம்பர தளங்களைப் போலல்லாமல், எங்கள் நம்பகமான புரோக்கர் மூலம் நேரில் சரிபார்க்கப்பட்ட நிலங்கள், வீடுகள், மனைகள் மற்றும் ஒத்தி இல்லங்களை மட்டுமே இங்கே வழங்குகிறோம்.',
+        aboutBadgeNum: '100%',
+        aboutBadgeLabel: 'நம்பகமான புரோக்கர்',
         aboutPoints: [
-            'பட்டியலில் உள்ள ஒவ்வொரு சொத்தும் எங்கள் நேரடித் தொடர்பில் இருந்து தேர்ந்தெடுக்கப்பட்டது',
+            'பட்டியலில் உள்ள ஒவ்வொரு சொத்தும் எங்கள் நம்பகமான புரோக்கர் மூலம் நேரில் சரிபார்க்கப்பட்டது',
             'பட்டா, சிட்டா, 30 ஆண்டு EC மற்றும் DTCP/RERA ஆவணங்கள் சரிபார்க்கப்பட்டவை',
-            'உரிமையாளருடன் நேரடி தளப் பார்வை மற்றும் வெளிப்படையான விலை பேச்சுவார்த்தை',
+            'நேரடி தளப் பார்வை மற்றும் வெளிப்படையான விலை பேச்சுவார்த்தை',
             'திண்டல், பெருந்துறை, பவானி, சித்தோடு மற்றும் கொடுமுடி பகுதிகளில் சேவை',
         ],
-        aboutCta: 'நேரடியாகத் தொடர்பு கொள்ள',
-        contactKicker: 'நேரடித் தொடர்பு',
+        aboutCta: 'தொடர்பு கொள்ள',
+        brokerName: 'ஆர். கார்த்திகேயன்',
+        brokerRole: 'அங்கீகரிக்கப்பட்ட சொத்து ஆலோசகர் · ஈரோடு',
+        brokerExpNum: '12+ ஆண்டுகள்',
+        brokerExpLabel: 'துறை அனுபவம்',
+        brokerDealsNum: '350+',
+        brokerDealsLabel: 'வெற்றிகரமான பரிவர்த்தனைகள்',
+        serviceCitiesLabel: 'சேவை வழங்கும் நகரங்கள் & பகுதிகள்',
+        serviceCities: [
+            'ஈரோடு நகரம்',
+            'திண்டல்',
+            'பெருந்துறை',
+            'பவானி',
+            'சித்தோடு',
+            'மூலப்பாளையம்',
+            'கோபிசெட்டிபாளையம்',
+            'கொடுமுடி',
+        ],
+        testimonialsKicker: 'வாடிக்கையாளர் கருத்துக்கள்',
+        testimonialsTitle: 'ஈரோடு குடும்பங்கள் & முதலீட்டாளர்களின் நம்பிக்கை',
+        testimonials: [
+            {
+                name: 'செந்தில் குமார்',
+                deal: 'DTCP மனை · திண்டல்',
+                quote: 'முன்பணம் தரும் முன்பே பட்டா, FMB மற்றும் 30 ஆண்டு EC ஆவணங்களை வெளிப்படையாகக் காட்டி பத்திரப் பதிவை எளிதாக முடித்துக் கொடுத்தார்.',
+            },
+            {
+                name: 'பிரியா & ஆனந்த்',
+                deal: '3 BHK வீடு · பெருந்துறை',
+                quote: 'நாங்கள் தேடிய பட்ஜெட்டில் சரியான வீட்டைத் தேர்ந்தெடுத்து, ஒரே வார இறுதியில் நேரடிப் பார்வையும் நியாயமான விலையும் ஏற்பாடு செய்து தந்தார்.',
+            },
+            {
+                name: 'முத்துசாமி ஜி.',
+                deal: 'தென்னந்தோப்பு · கொடுமுடி',
+                quote: 'மண் வளம், போர்வெல் முதல் சார்பதிவாளர் அலுவலக பத்திரப் பதிவு வரை மிக நேர்மையாக வழிகாட்டினார். உண்மையிலேயே நம்பகமான புரோக்கர்.',
+            },
+        ],
+        contactKicker: 'நம்பகமான புரோக்கர் தொடர்பு',
         contactTitle: 'உங்கள் தேவையை',
         contactAccent: 'பகிர்ந்து கொள்ளுங்கள்.',
         contactBody:
@@ -240,7 +346,7 @@ export const copy = {
         messagePlaceholder: 'சொத்து குறியீடு (எ.கா: AE-101) அல்லது உங்கள் தேவையை எழுதுங்கள்...',
         sendEnquiry: 'விசாரணை அனுப்பு',
         sending: 'அனுப்பப்படுகிறது...',
-        footerTagline: 'நம்பகமான நேரடி சொத்து ஆலோசனை.',
+        footerTagline: 'நம்பகமான புரோக்கர் சொத்து வழிகாட்டல்.',
         adminBtn: 'நிர்வாகம்',
         backBtn: 'திரும்பு',
         saveBtn: 'சேமி',
@@ -279,7 +385,7 @@ export const copy = {
         copyLinkBtn: 'லிங்க் நகலெடு',
         copiedBtn: 'நகலெடுக்கப்பட்டது!',
         disclaimerText:
-            'எங்கள் நேரடித் தொடர்பில் ஆவணங்கள் சரிபார்க்கப்பட்டவை. நேரில் பார்க்கும்போது அசல் பத்திரங்களைப் பார்வையிடலாம்.',
+            'எங்கள் நம்பகமான புரோக்கர் மூலம் ஆவணங்கள் சரிபார்க்கப்பட்டவை. நேரில் பார்க்கும்போது அசல் பத்திரங்களைப் பார்வையிடலாம்.',
         similarTitle: 'அருகிலுள்ள ஒத்த சொத்துக்கள்',
         searchModalPlaceholder: 'திண்டல், பெருந்துறை, AE-101, ஒத்தி, DTCP எனத் தேடுங்கள்...',
         noSearchMatches: 'பொருத்தமான சொத்துக்கள் இல்லை:',
@@ -299,15 +405,25 @@ export const copy = {
         listedSuffix: 'சொத்துக்கள்',
         viewAreaProperties: 'இந்தப் பகுதி சொத்துக்கள்:',
         allAreas: 'அனைத்து பகுதிகளும்',
-        contactPopupKicker: 'நேரடித் தொடர்பு',
-        contactPopupTitle: 'நேரடியாகத் தொடர்பு கொள்ளுங்கள்',
-        contactPopupSub: 'ஈரோடு நிலம், வீடு விவரங்கள் மற்றும் நேரில் பார்க்க கீழே உள்ள வழியைத் தேர்வு செய்யவும்.',
+        contactPopupKicker: 'வாட்ஸ்அப் தொடர்பு',
+        contactPopupTitle: 'வாட்ஸ்அப்பில் பேசுங்கள்',
+        contactPopupSub: 'ஈரோடு நிலம், வீடு விவரம் மற்றும் நேரடிப் பார்வைக்கு வாட்ஸ்அப்பில் உடனே மெசேஜ் செய்யுங்கள்.',
         callOptionTitle: 'நேரடி அழைப்பு',
         callOptionSub: 'போனில் உடனே பேச',
-        waOptionTitle: 'வாட்ஸ்அப்',
-        waOptionSub: 'மெசேஜ், போட்டோ & லொகேஷன்',
+        waOptionTitle: 'வாட்ஸ்அப் சாட் தொடங்கு',
+        waOptionSub: 'உடனடி பதில், போட்டோ & லொகேஷன்',
         orFillForm: 'அல்லது விசாரணைப் படிவத்தை நிரப்ப',
-        floatingContactBtn: 'கால் / வாட்ஸ்அப்',
+        floatingContactBtn: 'வாட்ஸ்அப்',
+        centUnit: 'சென்ட்',
+        acreUnit: 'ஏக்கர்',
+        perCentSuffix: '/ சென்ட்',
+        dealAvailable: 'கிடைக்கும்',
+        dealAdvance: 'முன்பணம் பெறப்பட்டது',
+        dealSold: 'விற்பனையானது',
+        directionsBtn: 'கூகுள் மேப்பில் பார்க்க',
+        demoNotice: 'மாதிரிப் பட்டியல் — இவை உண்மையான சொத்துக்கள் அல்ல',
+        fullScreenLabel: 'முழு திரை',
+        filterBtn: 'வடிகட்டி',
     },
 };
 
@@ -455,14 +571,98 @@ export function trPrice(val, lang) {
         .replace(/\(Othi\)/gi, '(ஒத்தி)');
 }
 
+export function trDealStatus(val, lang) {
+    if (!val || val === 'Available') return copy[lang]?.dealAvailable || 'Available';
+    if (val === 'Advance Paid') return copy[lang]?.dealAdvance || 'Advance Paid';
+    if (val === 'Sold Out') return copy[lang]?.dealSold || 'Sold Out';
+    return val;
+}
+
+const seededTaSnapshots = {
+    'AE-101': { locality: 'Thindal', area: 3850, beds: 4, facing: 'East' },
+    'AE-102': { locality: 'Sampath Nagar', area: 2750, beds: 3, facing: 'North' },
+    'AE-103': { locality: 'Bhavani', area: 2100, beds: 0, facing: 'North' },
+    'AE-104': { locality: 'Moolapalayam', area: 2400, beds: 3, facing: 'East' },
+    'AE-105': { locality: 'Chithode', area: 1380, beds: 2, facing: 'East' },
+    'AE-106': { locality: 'Thindal', area: 1950, beds: 3, facing: 'North' },
+    'AE-107': { locality: 'Perundurai', area: 1500, beds: 2, facing: 'East' },
+    'AE-108': { locality: 'Kodumudi', area: 43560, beds: 1, facing: 'North' },
+};
+
+export function trDynamicSummary(property, lang = 'en') {
+    if (!property) return '';
+    const areaNum = Number(property.area || 0);
+    const cents = areaNum > 0 ? areaNum / 435.6 : 0;
+    const isLand = property.type === 'DTCP Plot' || property.type === 'Farmland';
+    const placeRaw = property.locality || property.location || 'Erode';
+    const facingRaw = property.facing || 'East';
+    const beds = Number(property.beds || 0);
+    const baths = Number(property.baths || 0);
+
+    if (lang === 'ta') {
+        const placeTa = trLocality(placeRaw, 'ta');
+        const facingTa = trFacing(facingRaw, 'ta');
+        const typeTa = trType(property.type || 'Independent House', 'ta');
+        const statusTa = trStatus(property.status || 'For Sale', 'ta');
+        const priceTa = trPrice(property.price || '', 'ta');
+        const centText =
+            cents >= 100
+                ? `${(cents / 100).toFixed(2)} ஏக்கர்`
+                : cents > 0
+                  ? `${cents.toFixed(cents >= 10 ? 1 : 2)} சென்ட்`
+                  : '';
+        const areaText =
+            areaNum > 0 ? `${areaNum.toLocaleString('en-IN')} ச.அடி${centText ? ` (${centText})` : ''}` : '';
+        const configTa = `${!isLand && beds > 0 ? `${beds} BHK ` : ''}${typeTa}`;
+        const bathText = !isLand && baths > 0 ? ` (${baths} குளியலறை)` : '';
+        let availTa = `${statusTa} கிடைக்கிறது`;
+        if (property.deal_status === 'Sold Out') availTa = 'விற்பனை முடிந்துவிட்டது';
+        else if (property.deal_status === 'Advance Paid') availTa = 'முன்பணம் பெறப்பட்டுள்ளது';
+
+        const approvalPart = property.approval ? ` அங்கீகாரம்: ${trApproval(property.approval, 'ta')}.` : '';
+        return `${placeTa} பகுதியில் ${areaText} பரப்பளவில் ${facingTa} பார்த்த ${configTa}${bathText} ${priceTa ? `${priceTa} விலையில் ` : ''}${availTa}.${approvalPart}`;
+    }
+
+    const centTextEn =
+        cents >= 100
+            ? `${(cents / 100).toFixed(2)} acres`
+            : cents > 0
+              ? `${cents.toFixed(cents >= 10 ? 1 : 2)} cents`
+              : '';
+    const areaTextEn =
+        areaNum > 0 ? `${areaNum.toLocaleString('en-IN')} sq ft${centTextEn ? ` (${centTextEn})` : ''}` : '';
+    const configEn = `${!isLand && beds > 0 ? `${beds} BHK ` : ''}${property.type || 'Property'}`;
+    const bathTextEn = !isLand && baths > 0 ? ` with ${baths} baths` : '';
+    let availEn = `available ${property.status || 'For Sale'}`;
+    if (property.deal_status === 'Sold Out') availEn = 'currently Sold Out';
+    else if (property.deal_status === 'Advance Paid') availEn = 'currently Advance Paid';
+
+    const approvalPartEn = property.approval ? ` Approval: ${property.approval}.` : '';
+    return `Located in ${placeRaw}, this ${facingRaw}-facing ${configEn}${bathTextEn} spans ${areaTextEn} and is ${availEn}${property.price ? ` at ${property.price}` : ''}.${approvalPartEn}`;
+}
+
 export function trListing(property, lang) {
     if (!property) return property;
     if (lang !== 'ta') return property;
     const tr = property.listing_code ? listingTaContent[property.listing_code] : null;
+    const snap = property.listing_code ? seededTaSnapshots[property.listing_code] : null;
+    const matchesSeed =
+        tr &&
+        (!snap ||
+            (snap.locality === property.locality &&
+                Number(snap.area) === Number(property.area) &&
+                Number(snap.beds) === Number(property.beds) &&
+                snap.facing === property.facing));
+
+    const isLand = property.type === 'DTCP Plot' || property.type === 'Farmland';
+    const beds = Number(property.beds || 0);
+    const dynamicTitleTa = `${trLocality(property.locality || 'Erode', 'ta')} — ${trFacing(property.facing || 'East', 'ta')} பார்த்த ${!isLand && beds > 0 ? `${beds} BHK ` : ''}${trType(property.type, 'ta')}`;
+    const dynamicLocTa = `${trLocality(property.locality || property.location || 'Erode', 'ta')}, ஈரோடு`;
+
     return {
         ...property,
-        title: property.title_ta || tr?.title || property.title,
-        location: property.location_ta || tr?.location || property.location,
-        description: property.description_ta || tr?.description || property.description,
+        title: property.title_ta || (matchesSeed ? tr.title : dynamicTitleTa),
+        location: property.location_ta || (matchesSeed ? tr.location : dynamicLocTa),
+        description: property.description_ta || (matchesSeed ? tr.description : trDynamicSummary(property, 'ta')),
     };
 }

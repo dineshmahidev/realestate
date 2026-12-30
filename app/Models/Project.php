@@ -22,8 +22,10 @@ class Project extends Model
         'area',
         'image',
         'gallery',
+        'video_url',
         'description',
         'featured',
+        'deal_status',
         'posted_by',
         'contact_phone',
     ];
